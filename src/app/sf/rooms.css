@@ -1,11 +1,6 @@
-/* ===========================================================================
-   THE ROOMS — the light walls of the inner pages (client direction, Oct 2026)
-   "Keep the hero black and alternate the sections between D7 Champagne and
-   D8 Sable. Use dark charcoal text on both light backgrounds, with gold or
-   bronze reserved for accents." The homepage applies it to its own section
-   components (site.css, HOMEPAGE WALLS); the rebuilt inner pages (/about,
-   /services) hang their sections in these rooms and speak in these voices.
-   ======================================================================== */
+/* Shared surface roles for Home, About and migrated public inner pages.
+   The original champagne/sable defaults remain for historical review labs.
+   Imported after site.css to preserve the approved Home/About cascade. */
 
 /* The homepage walls' token swap: charcoal voice, softer charcoal second
    voice, bronze deepened to clear 4.5 : 1 on sable, bronze-tinted rules. */
@@ -78,3 +73,82 @@
   margin-block-start: clamp(1.125rem, 2.5vh, 1.5rem);
 }
 .sf-room__statement + .sf-room__text { margin-block-start: clamp(1.75rem, 4.5vh, 2.75rem); }
+
+/* Current Home/About roles; sf-inner opts public inner pages into them. */
+.sf-inner,
+:is(.sf-homepage, .sf-about, .sf-inner) .sf-room {
+  background: var(--room-bg);
+  color: var(--room-ink);
+  --ink: var(--room-ink);
+  --graphite: var(--room-body);
+  --bronze: var(--room-accent);
+  --hairline: var(--room-rule);
+  --sf-w-ink: var(--room-ink);
+  --sf-w-dim: var(--room-dim);
+}
+/* The light room's ground is champagne D7 — her "warm champagne-ivory",
+   one colour across the site (v4, client 1 Nov 2026); it was ivory
+   #F5F0E7. Measured on champagne: ink ≈ 13.7, charcoal-soft ≈ 7.6,
+   bronze-wall 5.6 : 1. */
+.sf-inner,
+:is(.sf-homepage, .sf-about, .sf-inner) .sf-room--ivory {
+  --room-bg: var(--wall-champagne);
+  --room-ink: #1E1C1A;                 /* ≈ 13.7 : 1 on champagne */
+  --room-body: var(--charcoal-soft);   /* ≈ 7.6 : 1 */
+  --room-accent: var(--bronze-wall);   /* 5.6 : 1 — labels, numerals, links */
+  --room-rule: var(--hairline-wall);
+  --room-dim: rgb(30 28 26 / .30);
+}
+:is(.sf-homepage, .sf-about, .sf-inner) :is(.sf-room--charcoal, .sf-room--brown, .sf-room--noir) {
+  --room-ink: var(--bone);                    /* 14.5 / 13.3 : 1 */
+  --room-body: rgb(255 255 255 / .78);        /* 10.5 / 9.7 : 1 */
+  --room-accent: var(--champagne);            /* 7.9 / 7.2 : 1 */
+  --room-rule: var(--hairline-dark);
+  --room-dim: rgb(255 255 255 / .30);
+}
+:is(.sf-homepage, .sf-about, .sf-inner) .sf-room--charcoal { --room-bg: var(--wall-charcoal); }
+:is(.sf-homepage, .sf-about, .sf-inner) .sf-room--brown    { --room-bg: var(--wall-brown); }
+.sf-inner .sf-room--noir { --room-bg: var(--noir); }
+
+/* The outline pill on the dark rooms: the hover fill is champagne itself. */
+:is(.sf-homepage, .sf-about, .sf-inner) :is(.sf-room--charcoal, .sf-room--brown, .sf-room--noir) .sf-btn {
+  color: var(--paper);
+  border-color: rgb(205 177 144 / .45);
+}
+:is(.sf-homepage, .sf-about, .sf-inner) :is(.sf-room--charcoal, .sf-room--brown, .sf-room--noir) .sf-btn:hover,
+:is(.sf-homepage, .sf-about, .sf-inner) :is(.sf-room--charcoal, .sf-room--brown, .sf-room--noir) .sf-btn:focus-visible {
+  background: var(--champagne);
+  border-color: var(--champagne);
+  color: var(--noir);
+}
+:is(.sf-homepage, .sf-about) .sf-room--ivory .sf-btn { border-color: rgb(107 86 56 / .45); }
+
+
+/* One collection treatment for Home and Portfolio. */
+:is(.sf-homepage, .sf-inner) .sf-work .sf-work__statement {
+  max-width: 40rem;
+  margin-block-start: 1.5rem;
+  font-size: var(--t-lead);
+  line-height: 1.5;
+  color: var(--room-body);
+  text-wrap: pretty;
+}
+:is(.sf-homepage, .sf-inner) .sf-work .sf-work__rail { border-block-end-color: var(--room-rule); }
+:is(.sf-homepage, .sf-inner) .sf-work .sf-work__filter { color: var(--room-body); }
+:is(.sf-homepage, .sf-inner) .sf-work .sf-work__filter:hover { color: var(--room-ink); }
+:is(.sf-homepage, .sf-inner) .sf-work .sf-work__filter[aria-pressed="true"] {
+  color: var(--room-accent);
+  border-block-end-color: var(--room-accent);
+}
+:is(.sf-homepage, .sf-inner) .sf-work .sf-work__plate::after { content: none; }
+:is(.sf-homepage, .sf-inner) .sf-work .sf-work__num { color: var(--room-body); }
+:is(.sf-homepage, .sf-inner) .sf-work :is(.sf-work__meta, .sf-work__sep) { color: var(--room-accent); }
+:is(.sf-homepage, .sf-inner) .sf-work .sf-work__title {
+  font-weight: 500;
+  font-size: var(--t-card);   /* v4: the journal cards' title size — one scale */
+  color: var(--room-ink);
+}
+:is(.sf-homepage, .sf-inner) .sf-work .sf-work__desc { color: var(--room-body); }
+:is(.sf-homepage, .sf-inner) .sf-work .sf-work__credits { border-top-color: var(--room-rule); }
+:is(.sf-homepage, .sf-inner) .sf-work .sf-work__credit dt { color: var(--room-body); }
+:is(.sf-homepage, .sf-inner) .sf-work .sf-work__credit dd { color: var(--room-ink); }

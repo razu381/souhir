@@ -32,7 +32,7 @@ export default async function PortfolioPage() {
   const [data, projects] = await Promise.all([getHomeData(), getProjects()]);
 
   return (
-    <main id="main">
+    <main id="main" className="sf-inner sf-portfolio">
       <PageTitle
         label="(Selected Works)"
         title={['Selected ', 'Works.']}
@@ -41,7 +41,7 @@ export default async function PortfolioPage() {
       />
       <HeaderSentinel />
 
-      <section className="sf-section sf-work sf-work--nocturne" id="work">
+      <section className="sf-section sf-room sf-room--ivory sf-work" id="work">
         <div className="sf-container">
           <div className="sf-chapter">
             <span className="sf-chapter__label">(The Collection)</span>
@@ -56,7 +56,7 @@ export default async function PortfolioPage() {
       </section>
 
       {projects.length > 0 && (
-        <section className="sf-section sf-journal">
+        <section className="sf-section sf-room sf-room--ivory sf-journal">
           <div className="sf-container">
             <div className="sf-chapter">
               <span className="sf-chapter__label">(Case Studies)</span>

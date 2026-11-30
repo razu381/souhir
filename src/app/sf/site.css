@@ -956,5 +956,157 @@ html.sf-cursor select {
 }
 
 /* The round-1 homepage walls (champagne / sable, client direction 7 Oct 2026)
-   were replaced by the round-2 rooms in sf/home.css (client feedback, 9 Oct).
+   were replaced by the shared current roles in sf/rooms.css.
    See DECISION-LOG.md. */
+
+/* Public inner pages opt into the Home/About system; review labs keep their
+   original treatments. Shared surface and collection roles live in rooms.css. */
+.sf-inner { --t-label: .75rem; }
+.sf-inner .sf-room { padding-block: clamp(4.5rem, 9vw, 8.5rem); }
+.sf-inner :is(.sf-pagetitle, .sf-close) {
+  --room-accent: var(--champagne);
+  background: var(--noir);
+}
+.sf-inner .sf-pagetitle__rule { color: var(--champagne); }
+.sf-inner .sf-pagetitle__title {
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -.025em;
+  font-variation-settings: "opsz" 30;
+  text-wrap: balance;
+}
+.sf-inner .sf-pagetitle__title em { color: var(--champagne); font-weight: 400; }
+.sf-inner :is(.sf-pagetitle__intro, .sf-close__text) { color: rgb(255 255 255 / .80); }
+
+.sf-inner :is(.sf-room__head, .sf-journal__head, .sf-press__head, .sf-press-feature__title, .sf-news__head) {
+  font-size: var(--t-section);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -.025em;
+  font-variation-settings: "opsz" 30;
+  color: var(--room-ink);
+  text-wrap: balance;
+}
+.sf-inner :is(.sf-room__head, .sf-journal__head, .sf-press__head, .sf-news__head) em {
+  font-style: normal;
+  color: inherit;
+}
+.sf-inner :is(.sf-room__lead, .sf-work__statement, .sf-journal__lead-desc) {
+  font-size: var(--t-lead);
+  line-height: 1.5;
+  color: var(--room-body);
+}
+.sf-inner .sf-room__lead { color: var(--room-ink); }
+.sf-inner :is(.sf-work__desc, .sf-journal__row-desc, .sf-news__text) {
+  font-size: clamp(1rem, 1.15vw, 1.0625rem);
+  line-height: 1.65;
+  color: var(--room-body);
+}
+.sf-inner :is(.sf-journal__row-title, .sf-pillar__title, .sf-prose h2, .sf-pull__text) {
+  font-weight: 500;
+  font-variation-settings: "opsz" 30;
+}
+.sf-inner .sf-journal__row-title { font-size: var(--t-card); }
+.sf-inner .sf-journal__lead-title {
+  font-weight: 500;
+  font-size: clamp(2.25rem, 3.6vw, 3.75rem);
+  line-height: 1.04;
+  letter-spacing: -.025em;
+  font-variation-settings: "opsz" 30;
+  text-wrap: balance;
+}
+.sf-inner .sf-journal__index { --stack-sheet: var(--room-bg); }
+.sf-inner .sf-journal__row-read { font-size: var(--t-label); }
+
+.sf-inner :is(a, button, input, textarea):focus-visible {
+  outline: 2px solid var(--room-accent);
+  outline-offset: 4px;
+}
+.sf-inner .sf-btn {
+  color: var(--room-ink);
+  border-color: var(--room-accent);
+}
+.sf-inner .sf-news__head { max-width: 42rem; }
+.sf-inner .sf-btn:is(:hover, :focus-visible) {
+  background: var(--room-ink);
+  border-color: var(--room-ink);
+  color: var(--room-bg);
+}
+.sf-inner .sf-close__title {
+  font-weight: 500;
+  font-size: clamp(2.5rem, 5.6vw, 6rem);
+  font-variation-settings: "opsz" 30;
+}
+.sf-inner .sf-close__title em { font-weight: 400; }
+.sf-inner .sf-close .sf-btn {
+  background: var(--champagne);
+  border-color: var(--champagne);
+  color: var(--noir);
+}
+.sf-inner .sf-close .sf-btn:is(:hover, :focus-visible) {
+  background: var(--bone);
+  border-color: var(--bone);
+  color: var(--noir);
+}
+
+/* A detail page keeps a reading rhythm rather than the homepage's room height. */
+.sf-inner .sf-reading {
+  --rhythm: clamp(3rem, 6vw, 6rem);
+  padding-block: clamp(3rem, 6vw, 6rem);
+}
+.sf-inner .sf-prose {
+  font-size: clamp(1.0625rem, 1.25vw, 1.125rem);
+  line-height: 1.7;
+}
+.sf-inner .sf-prose a {
+  color: var(--room-accent);
+  text-decoration-color: currentColor;
+}
+.sf-inner .sf-prose a:hover { color: var(--room-ink); }
+.sf-reading .sf-sections > :last-child { margin-block-start: var(--gap-block); }
+
+/* The case-study register has no thumbnail column. */
+.sf-portfolio .sf-journal { padding-block-start: 0; }
+.sf-portfolio .sf-journal__row { grid-template-columns: 3.5rem minmax(0, 1fr) auto; }
+@media (max-width: 767px) {
+  .sf-portfolio .sf-journal__row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "num num" "text read";
+  }
+}
+
+/* The latest feature now opens its own light room after the dark press salon. */
+.sf-inner .sf-press-feature { padding-block-start: clamp(4.5rem, 9vw, 8.5rem); }
+.sf-inner .sf-press-feature__credits { border-top-color: var(--room-rule); }
+.sf-inner .sf-press-feature__cover a:focus-visible {
+  outline: 2px solid var(--room-accent);
+}
+
+/* The contact form shares the newsletter's palette, with a multi-field layout. */
+.sf-inner .sf-news__form--wide { gap: 1.75rem; }
+.sf-inner .sf-news__form--wide .sf-news__field { flex: 0 1 auto; }
+.sf-inner .sf-news__label { color: var(--room-accent); }
+.sf-inner .sf-news__input {
+  color: var(--room-ink);
+  border-block-end-color: var(--room-accent);
+}
+.sf-inner .sf-news__input::placeholder { color: var(--room-body); opacity: 1; }
+.sf-inner .sf-news__input:focus { border-block-end-color: var(--room-ink); }
+.sf-inner .sf-news__input:focus-visible { outline: 2px solid var(--room-accent); }
+.sf-inner .sf-news__text a { text-decoration: underline; text-underline-offset: .2em; }
+.sf-inner .sf-news .sf-btn {
+  align-self: flex-start;
+  background: var(--room-ink);
+  border-color: var(--room-ink);
+  color: var(--room-bg);
+}
+.sf-inner .sf-news .sf-btn:is(:hover, :focus-visible) {
+  background: var(--room-accent);
+  border-color: var(--room-accent);
+}
+.sf-inner :is(.sf-news__confirm, .sf-news__error) {
+  font-size: 1rem;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--room-ink);
+}

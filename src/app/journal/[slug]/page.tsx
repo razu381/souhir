@@ -70,17 +70,12 @@ export default async function ArticlePage({ params }: Props) {
     : null;
 
   const title = article.title as string;
-  const split: [string, string] = title.startsWith('The ')
-    ? ['The ', title.slice(4)]
-    : title.includes(' ')
-      ? [`${title.split(' ')[0]} `, title.split(' ').slice(1).join(' ')]
-      : [title, ''];
 
   return (
-    <main id="main">
+    <main id="main" className="sf-inner">
       <PageTitle
         label={`(The Journal — ${article.category ?? 'Essay'})`}
-        title={split}
+        title={[title, '']}
         intro={article.excerpt}
         num={date ?? undefined}
       />
@@ -99,7 +94,7 @@ export default async function ArticlePage({ params }: Props) {
         </figure>
       )}
 
-      <div className="sf-container">
+      <div className="sf-container sf-reading">
         <div className="sf-sections">
           <article className="sf-prose sf-prose--article">
             <PortableText value={article.body ?? []} components={components} />

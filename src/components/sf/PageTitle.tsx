@@ -1,5 +1,5 @@
 /**
- * PageTitle — the inner-page title card. Every page opens on the umber band
+ * PageTitle — the inner-page title card. Public pages open on a noir band
  * so the paper-on-transparent header stays legible and the site "opens in
  * the dark" (site.css §2).
  */

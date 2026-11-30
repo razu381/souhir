@@ -22,48 +22,13 @@
    outline button, the word reveal, the work hang) follow without a
    per-component retint. Contrast is in tokens.css.
 
-   The About page (round 2, docs/plans/12-about-round-2.md §2.1) hangs its
-   sections in the same rooms, so the grounds and roles are shared through
-   :is(.sf-homepage, .sf-about) — same specificity and the same place in the
-   cascade as before, so the homepage renders exactly as it did. Standard
-   section padding is shared; About's image sections keep their own.
+   Surface roles and gallery colors live in rooms.css. This file keeps
+   the approved Home/About spacing and the homepage's noir override.
    ======================================================================== */
 .sf-homepage .sf-room,
 .sf-about :is(.sf-about-founder, .sf-about-way, .sf-about-guides) {
   padding-block: clamp(4.5rem, 9vw, 8.5rem);
 }
-:is(.sf-homepage, .sf-about) .sf-room {
-  background: var(--room-bg);
-  color: var(--room-ink);
-  --ink: var(--room-ink);
-  --graphite: var(--room-body);
-  --bronze: var(--room-accent);
-  --hairline: var(--room-rule);
-  --sf-w-ink: var(--room-ink);
-  --sf-w-dim: var(--room-dim);
-}
-/* The light room's ground is champagne D7 — her "warm champagne-ivory",
-   one colour across the site (v4, client 1 Nov 2026); it was ivory
-   #F5F0E7. Measured on champagne: ink ≈ 15, charcoal-soft ≈ 7.4,
-   bronze-wall 5.6 : 1. */
-:is(.sf-homepage, .sf-about) .sf-room--ivory {
-  --room-bg: var(--wall-champagne);
-  --room-ink: #1E1C1A;                 /* ≈ 15 : 1 on champagne */
-  --room-body: var(--charcoal-soft);   /* ≈ 7.4 : 1 */
-  --room-accent: var(--bronze-wall);   /* 5.6 : 1 — labels, numerals, links */
-  --room-rule: var(--hairline-wall);
-  --room-dim: rgb(30 28 26 / .30);
-}
-:is(.sf-homepage, .sf-about) :is(.sf-room--charcoal, .sf-room--brown) {
-  --room-ink: var(--bone);                    /* 14.5 / 13.3 : 1 */
-  --room-body: rgb(255 255 255 / .78);        /* 10.5 / 9.7 : 1 */
-  --room-accent: var(--champagne);            /* 7.9 / 7.2 : 1 */
-  --room-rule: var(--hairline-dark);
-  --room-dim: rgb(255 255 255 / .30);
-}
-:is(.sf-homepage, .sf-about) .sf-room--charcoal { --room-bg: var(--wall-charcoal); }
-:is(.sf-homepage, .sf-about) .sf-room--brown    { --room-bg: var(--wall-brown); }
-
 /* v4 (client, 31 Oct / 1 Nov 2026): "black, ivory and subtle gold". On the
    homepage every dark room is one black — About SF Muse, Editorial
    Recognition and What We Create (its cards stay a shade lighter). The
@@ -71,20 +36,6 @@
    About page keeps its charcoal and brown. On noir: bone 17, white .78
    ≈ 12, champagne ≈ 9 : 1. */
 .sf-homepage .sf-room--charcoal { --room-bg: var(--noir); }
-
-/* The outline pill on the dark rooms: the hover fill is champagne itself. */
-:is(.sf-homepage, .sf-about) :is(.sf-room--charcoal, .sf-room--brown) .sf-btn {
-  color: var(--paper);
-  border-color: rgb(205 177 144 / .45);
-}
-:is(.sf-homepage, .sf-about) :is(.sf-room--charcoal, .sf-room--brown) .sf-btn:hover,
-:is(.sf-homepage, .sf-about) :is(.sf-room--charcoal, .sf-room--brown) .sf-btn:focus-visible {
-  background: var(--champagne);
-  border-color: var(--champagne);
-  color: var(--noir);
-}
-:is(.sf-homepage, .sf-about) .sf-room--ivory .sf-btn { border-color: rgb(107 86 56 / .45); }
-
 
 /* ===========================================================================
    2. TYPE — one setting for every text block (DESIGN-DIRECTION §02 addendum)
@@ -543,35 +494,6 @@
    hang takes the room's roles and drops the round-1 grade — the client asked
    for her photographs without overlays. */
 .sf-homepage .sf-hp-work__head { margin-block-start: var(--gap-block); }
-.sf-homepage .sf-hp-work .sf-work__statement {
-  max-width: 40rem;
-  margin-block-start: 1.5rem;
-  font-size: var(--t-lead);
-  line-height: 1.5;
-  color: var(--room-body);
-  text-wrap: pretty;
-}
-.sf-homepage .sf-hp-work .sf-work__rail { border-block-end-color: var(--room-rule); }
-.sf-homepage .sf-hp-work .sf-work__filter { color: var(--room-body); }
-.sf-homepage .sf-hp-work .sf-work__filter:hover { color: var(--room-ink); }
-.sf-homepage .sf-hp-work .sf-work__filter[aria-pressed="true"] {
-  color: var(--room-accent);
-  border-block-end-color: var(--room-accent);
-}
-.sf-homepage .sf-hp-work .sf-work__plate::after { content: none; }
-.sf-homepage .sf-hp-work .sf-work__num { color: var(--room-body); }
-.sf-homepage .sf-hp-work :is(.sf-work__meta, .sf-work__sep) { color: var(--room-accent); }
-.sf-homepage .sf-hp-work .sf-work__title {
-  font-weight: 500;
-  font-size: var(--t-card);   /* v4: the journal cards' title size — one scale */
-  color: var(--room-ink);
-}
-.sf-homepage .sf-hp-work .sf-work__desc { color: var(--room-body); }
-.sf-homepage .sf-hp-work .sf-work__credits { border-top-color: var(--room-rule); }
-.sf-homepage .sf-hp-work .sf-work__credit dt { color: var(--room-body); }
-.sf-homepage .sf-hp-work .sf-work__credit dd { color: var(--room-ink); }
-
-
 /* --- 06 EDITORIAL RECOGNITION (black, v4) -----------------------------------
    The covers with presence: one row at equal height, a print's shadow and a
    champagne hairline (§09's picture-light exception, extended to the hung

@@ -15,9 +15,17 @@ export const metadata: Metadata = {
 
 export default async function JournalPage() {
   const data = await getHomeData();
+  const journal = {
+    ...data.journal,
+    featured: {
+      ...data.journal.featured,
+      image: seed.journalImage(data.journal.featured.title, data.journal.featured.image),
+    },
+    rows: data.journal.rows.map((row) => ({ ...row, image: seed.journalImage(row.title, row.image) })),
+  };
 
   return (
-    <main id="main">
+    <main id="main" className="sf-inner">
       <PageTitle
         label="(The Journal)"
         title={['Ideas, Atmosphere & ', 'Creative Intelligence.']}
@@ -26,7 +34,7 @@ export default async function JournalPage() {
       />
       <HeaderSentinel />
 
-      <JournalIndex data={data.journal} />
+      <JournalIndex data={journal} className="sf-room sf-room--ivory" />
 
       <ClosingCard
         head={seed.cta.head}

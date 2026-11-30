@@ -51,15 +51,12 @@ export default async function CaseStudyPage({ params }: Props) {
   const finalChapterN = numbered.filter(({ n }) => n !== null).length + 1;
 
   const title = project.title as string;
-  const split: [string, string] = title.includes(' ')
-    ? [`${title.split(' ')[0]} `, title.split(' ').slice(1).join(' ')]
-    : [title, ''];
 
   return (
-    <main id="main">
+    <main id="main" className="sf-inner">
       <PageTitle
         label={`(Case Study — ${project.category ?? 'SF Muse'})`}
-        title={split}
+        title={[title, '']}
         intro={project.tagline}
         num={project.category ?? '01'}
       />
@@ -78,7 +75,7 @@ export default async function CaseStudyPage({ params }: Props) {
         </figure>
       )}
 
-      <div className="sf-container">
+      <div className="sf-container sf-reading">
         <div className="sf-sections">
           {Array.isArray(project.overview) && project.overview.length > 0 && (
             <section>

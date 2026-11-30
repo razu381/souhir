@@ -231,13 +231,12 @@ export const work = {
       href: null,
       desc: 'Some places stay with us long after the evening ends. An intimate portrait of hospitality at its most refined. Warm light, thoughtful interiors and the quiet rituals of dining create atmosphere, belonging and a sense of place that lingers.',
       credits: [
-        ['Concept & creative direction', 'Souhir Fhima'],
-        ['Wardrobe styling, hair & makeup', 'Souhir Fhima'],
-        ['Location', 'Bath'],
-        ['Project type', 'Personal Editorial'],
+        ['Project type', 'Hospitality Editorial Concept'],
+        ['Creative focus', 'Boutique Hospitality & Guest Experience'],
+        ['Visual direction', 'Atmosphere, Comfort & Refined Living'],
       ] as [role: string, name: string][],
       image: workPlate('work-hospitality', [800, 1200], [1200, 1800],
-        'A woman in a cream tweed jacket at a candlelit restaurant table, her chin resting on her hand.'),
+        'A quiet hotel suite with a robe on an armchair, champagne on a side table and light through sheer curtains.'),
     },
     {
       title: 'The Art of Stillness',
@@ -251,7 +250,7 @@ export const work = {
         ['Project type', 'Editorial Study'],
       ] as [role: string, name: string][],
       image: workPlate('work-wellness', [800, 1200], [1200, 1800],
-        'An indoor pool under a timber-beamed roof, warmly lit and empty, its water reflecting the windows.'),
+        'Steam rising from an indoor spa pool beneath a timber ceiling, with warm light reflected in the water.'),
     },
     {
       title: 'After Hours',
@@ -274,14 +273,12 @@ export const work = {
       href: null,
       desc: 'Journeys are remembered for how they made us feel. A waterside editorial inspired by elegant escapes and the freedom to explore. A study of movement and personal style, and of the experiences that stay with us long after the journey ends.',
       credits: [
-        ['Concept & creative direction', 'Souhir Fhima'],
-        ['Wardrobe styling, hair & makeup', 'Souhir Fhima'],
-        ['Photography', 'Gil D’entrecasteaux'],
-        ['Location', 'Henley-on-Thames'],
-        ['Project type', 'Creative Collaboration'],
+        ['Project type', 'Luxury Travel Editorial Concept'],
+        ['Creative focus', 'Lifestyle & Experiential Storytelling'],
+        ['Visual direction', 'Freedom, Movement & Elegance'],
       ] as [role: string, name: string][],
       image: workPlate('work-travel', [800, 1200], [1200, 1800],
-        'A woman in a black blazer and sunglasses on a riverside jetty beside moored boats.'),
+        'A silhouetted woman on a yacht moving across sunlit water with distant mountains.'),
     },
   ],
 };
@@ -414,6 +411,11 @@ export const journal = {
   ],
   more: { label: 'Explore The Journal', href: '/journal' },
 };
+
+/** Approved Journal delivery, with the CMS image retained for new titles. */
+export function journalImage(title: string, fallback: Plate): Plate {
+  return [journal.featured, ...journal.rows].find((article) => article.title === title)?.image ?? fallback;
+}
 
 export const interlude = {
   image: {

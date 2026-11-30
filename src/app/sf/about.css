@@ -54,6 +54,8 @@
   overflow: hidden;
   background: var(--noir);
 }
+/* Match exposed photo edges to the scrim despite the later shared room styles. */
+.sf-about .sf-room:is(.sf-about-diff, .sf-about-close) { --room-bg: var(--noir); }
 .sf-about-hero__figure, .sf-about-diff__figure, .sf-about-close__figure {
   position: absolute;
   inset: 0;
@@ -145,7 +147,7 @@
 .sf-about-founder__lead + .sf-about-body { margin-block-start: 1.25rem; }
 
 .sf-about-founder__sign {
-  margin-block-start: auto;
+  margin-block-start: 0;
   padding-block-start: clamp(2rem, 4.5vh, 2.75rem);
 }
 
@@ -186,7 +188,7 @@
 /* The client's reference: one continuous column of icon-led principles. */
 .sf-about-guides__layout { display: grid; grid-template-columns: 4fr 7fr; gap: clamp(3rem, 7vw, 7rem); }
 .sf-about-guides__list { list-style: none; margin: 0; padding: 0; }
-.sf-about-guides__item { display: flex; gap: 1.5rem; padding-block: 1.75rem; border-bottom: 1px solid var(--room-rule); }
+.sf-about-guides__item { display: flex; gap: 1.5rem; padding-block: 1rem; border-bottom: 1px solid var(--room-rule); }
 .sf-about-guides__item:first-child { padding-top: 0; }
 .sf-about-guides__item:last-child { padding-bottom: 0; border-bottom: 0; }
 .sf-about-guides__icon { flex: 0 0 3rem; color: var(--room-accent); }
@@ -197,6 +199,17 @@
 .sf-about-close__text { margin-block: 2rem; }
 .sf-about-close__figure .sf-curtain-frame { height: 100%; }
 @media (min-width: 768px) {
+  .sf-about-diff__figure { display: flex; align-items: center; }
+  .sf-about-diff__figure img {
+    width: 90%;
+    height: auto;
+    max-height: 100%;
+    margin-inline-start: auto;
+    object-fit: contain;
+    object-position: right center;
+    mask-image: linear-gradient(transparent, #000 6% 94%, transparent);
+  }
+  .sf-about-close__figure { mask-image: linear-gradient(90deg, transparent 10%, #000 65%); }
   .sf-about-close__figure img { object-fit: contain; object-position: right bottom; }
 }
 @media (max-width: 1024px) {
@@ -217,7 +230,7 @@
   .sf-about-way__num { margin-bottom: 1rem; }
   .sf-about .sf-about-diff, .sf-about .sf-about-close { display: flex; flex-direction: column; padding-bottom: 0; }
   .sf-about-diff__figure { order: 1; margin-top: 3rem; }
-  .sf-about-close__figure { margin-top: 3rem; }
+  .sf-about-close__figure { margin-top: 3rem; mask-image: linear-gradient(transparent, #000 2rem); }
   .sf-about-diff__figure img, .sf-about-close__figure img { height: auto; }
   .sf-about-guides__item { gap: 1rem; }
   .sf-about-guides__copy { padding-left: 1rem; }
@@ -229,16 +242,15 @@
   .sf-about-guides__item {
     position: sticky;
     top: calc(6rem + var(--guide-index) * .75rem);
-    min-height: 10rem;
-    margin-bottom: clamp(1rem, 3svh, 2rem);
-    padding: 2rem 1rem;
+    margin-bottom: .5rem;
+    padding: 1.25rem 1rem;
     border-top: 1px solid var(--room-rule);
     border-bottom: 0;
     background: var(--room-bg);
     align-items: flex-start;
   }
-  .sf-about-guides__item:first-child { padding-top: 2rem; }
-  .sf-about-guides__item:last-child { margin-bottom: 0; padding-bottom: 2rem; }
+  .sf-about-guides__item:first-child { padding-top: 1.25rem; }
+  .sf-about-guides__item:last-child { margin-bottom: 0; padding-bottom: 1.25rem; }
 }
 @media (prefers-reduced-motion: no-preference) and (min-height: 600px) and (min-width: 1025px) {
   .sf-about-guides__layout > .sf-about-head { position: sticky; top: 6rem; align-self: start; }

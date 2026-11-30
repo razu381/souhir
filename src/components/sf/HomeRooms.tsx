@@ -22,7 +22,7 @@ import Lines from './Lines';
 import { Chapter } from './HomeSections';
 import type { HomeContent } from '@/sanity/fetch';
 import { CHAPTER } from '@/content/chapters';
-import { clientele as seedClientele, journal as seedJournal } from '@/content/seed';
+import { clientele as seedClientele, journal as seedJournal, journalImage } from '@/content/seed';
 
 /* --- 01 — EXPLORE SF MUSE (ivory) -------------------------------------------
    One photograph (the client: two photos for a slot were alternatives), hung
@@ -265,12 +265,10 @@ export function HomeJournal({ data }: { data: HomeContent['journal'] }) {
   // round-1 hero images, so the preview pins the Journal delivery's image to
   // each title the copy names (as the hero pins its plate); a new article the
   // copy doesn't name keeps its own.
-  const pinned = (title: string) =>
-    [seedJournal.featured, ...seedJournal.rows].find((a) => a.title === title);
-  const lead = { ...data.featured, image: pinned(data.featured.title)?.image ?? data.featured.image };
+  const lead = { ...data.featured, image: journalImage(data.featured.title, data.featured.image) };
   // The homepage blurb is the copy's (v3), not the article's own excerpt.
   if (data.featured.title === seedJournal.featured.title) lead.desc = seedJournal.featured.desc;
-  const rows = data.rows.map((r) => ({ ...r, image: pinned(r.title)?.image ?? r.image }));
+  const rows = data.rows.map((r) => ({ ...r, image: journalImage(r.title, r.image) }));
   return (
     <section className="sf-section sf-room sf-room--ivory sf-hp-journal" id="journal">
       <div className="sf-container">

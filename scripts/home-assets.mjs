@@ -106,10 +106,10 @@ const PLATES = [
   // small; stepsFor stops their steps at native width.
   { slug: 'work-fashion',     src: 'Featured work/Fashion and luxury.jpeg',       ratio: [2, 3], steps: [800, 1200], focus: [0.4, 0.5] },
   { slug: 'work-beauty',      src: 'Featured work/Beauty_.jpeg',                  ratio: [2, 3], steps: [800, 1200] },
-  { slug: 'work-hospitality', src: 'Featured work/hotel and Hospitality  .jpeg',  ratio: [2, 3], steps: [800, 1200] },
-  { slug: 'work-wellness',    src: 'Featured work/wellness&SPA .jpeg',            ratio: [2, 3], steps: [800, 1200] },
+  { slug: 'work-hospitality', src: '../Pastel 2026-11-17/1028085.jpg',            ratio: [2, 3], steps: [800, 1200] },
+  { slug: 'work-wellness',    src: '../Pastel 2026-11-17/1028159.jpg',            ratio: [2, 3], steps: [800, 1200] },
   { slug: 'work-automotive',  src: 'Featured work/Auto&Luxury lifestyle.JPG',     ratio: [2, 3], steps: [800, 1200] },
-  { slug: 'work-travel',      src: 'Featured work/Luxury Travel.jpeg',            ratio: [2, 3], steps: [800, 1200] },
+  { slug: 'work-travel',      src: '../Pastel 2026-11-17/1028161.jpg',            ratio: [2, 3], steps: [800, 1200] },
 
   // 06 Editorial Recognition — covers keep their printed frame.
   { slug: 'press-artego-feb', src: 'Editorial features /Artego 1.jpg', ratio: null, steps: [600, 900] },
@@ -143,7 +143,7 @@ const PLATES = [
   { slug: 'cta-mobile',            src: '../CTA Banner .jpeg',           ratio: [3, 4],   steps: [800, 1200], focus: [0.4, 0.5] },
 
   // About, November 2026: the client's three new photographs.
-  { page: 'about', slug: 'presence-hero', src: '../hero image  ab v4.png', ratio: null, steps: [800, 1200, 1600, 2400, 3200] },
+  { page: 'about', slug: 'presence-hero', src: '../Pastel 2026-11-17/1027107.png', ratio: null, steps: [800, 1200, 1600, 2400, 3200] },
   { page: 'about', slug: 'presence-quote', src: '../Quote banner ab v4.png', ratio: null, steps: [800, 1200, 1600, 2400, 3200] },
   { page: 'about', slug: 'presence-quote-mobile', src: '../Quote banner ab v4.png', ratio: [1, 1], steps: [800, 1200], focus: [0.75, 0.5] },
   { page: 'about', slug: 'presence-cta', src: '../CTA 1 ab v4.png', ratio: null, steps: [800, 1200, 1600, 2400, 3200] },
@@ -161,19 +161,10 @@ const PLATES = [
   { page: 'services', slug: 'hero',        src: 'Banner_.jpg',     ratio: [16, 9], steps: [1600, 2400, 3200], focus: [0.6, 0.5] },
   { page: 'services', slug: 'hero-mobile', src: 'Hero page_.jpg',  ratio: [2, 3],  steps: [800, 1200] },
   // The four services, hung 4:5.
-  { page: 'services', slug: 'service-storytelling',       src: 'Luxury visual story telling.jpg', ratio: [4, 5], steps: [480, 800, 1200], focus: [0.5, 0.55] },
+  { page: 'services', slug: 'service-storytelling',       src: '../Pastel 2026-11-17/1028186.jpg', ratio: [4, 5], steps: [480, 800, 1200] },
   { page: 'services', slug: 'service-creative-direction', src: 'Creative_Direction.jpg',          ratio: [4, 5], steps: [480, 800, 1200], focus: [0.5, 0.6] },
-  { page: 'services', slug: 'service-digital',            src: 'Digital experience.jpg',          ratio: [4, 5], steps: [480, 800, 1200] },
-  { page: 'services', slug: 'service-growth',             src: 'Intelligent_Brand_Growth.jpg',    ratio: [4, 5], steps: [480, 800, 1200] },
-  // The method, 3:2 as shot. The delivery names two plates "Discovery" and
-  // none "Elevate": the research flat-lay opens the method, the director at
-  // her desk — the ongoing creative direction — closes it.
-  { page: 'services', slug: 'method-discovery',          src: 'Process/Discovery.jpg',          ratio: null, steps: [480, 800, 1200] },
-  { page: 'services', slug: 'method-creative-direction', src: 'Process/Creative Direction .jpg', ratio: null, steps: [480, 800, 1200] },
-  { page: 'services', slug: 'method-production',         src: 'Process/Production.jpg',         ratio: null, steps: [480, 800, 1200] },
-  { page: 'services', slug: 'method-refinement',         src: 'Process/refinement .jpg',        ratio: null, steps: [480, 800, 1200] },
-  { page: 'services', slug: 'method-delivery',           src: 'Process/Delivery.jpg',           ratio: null, steps: [480, 800, 1200] },
-  { page: 'services', slug: 'method-elevate',            src: 'Process/Discovery 1 .jpg',       ratio: null, steps: [480, 800, 1200] },
+  { page: 'services', slug: 'service-digital',            src: '../Pastel 2026-11-17/1028191.png', ratio: [4, 5], steps: [480, 800, 1200] },
+  { page: 'services', slug: 'service-growth',             src: '../Pastel 2026-11-17/1028193.jpg', ratio: [4, 5], steps: [480, 800, 1200] },
 ];
 
 /** The largest box of `ratio` inside w×h, centred on `focus`, kept in frame. */

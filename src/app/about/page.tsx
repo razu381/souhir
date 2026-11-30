@@ -33,7 +33,7 @@ export default function AboutPage() {
 
   return (
     <main id="main" className="sf-about">
-      {/* HERO — the studio fills the background, with words on its shadowed left. */}
+      {/* HERO — the photograph fills the background, with words on its shadowed left. */}
       <section className="sf-section sf-room sf-room--charcoal sf-about-hero">
         <figure className="sf-about-hero__figure">
           <Picture plate={hero.image} loading="eager" />
@@ -60,9 +60,8 @@ export default function AboutPage() {
       </section>
       <HeaderSentinel />
 
-      {/* FOUNDER STORY — the headline across the top; the portrait and the
-          story beneath it, the same height, her signature on the portrait's
-          foot. */}
+      {/* FOUNDER STORY — the headline across the top; the portrait and story
+          beneath it, with her signature following the story. */}
       <section className="sf-section sf-room sf-room--ivory sf-about-founder" id="founder-story">
         <div className="sf-container">
           <Reveal as="p" className="sf-about-kicker">

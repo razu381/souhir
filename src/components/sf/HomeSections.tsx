@@ -219,16 +219,18 @@ export function PressSalon({
   data,
   chapter = CHAPTER.press,
   compact = false,
+  className,
 }: {
   data: HomeContent['press'];
   chapter?: number | string;
   compact?: boolean;
+  className?: string;
 }) {
   const covers = compact
     ? data.covers.map((c) => ({ ...c, caption: c.publication || c.caption }))
     : data.covers;
   return (
-    <section className={`sf-section sf-press${compact ? ' sf-press--compact' : ''}`} id="press">
+    <section className={`sf-section sf-press${compact ? ' sf-press--compact' : ''}${className ? ` ${className}` : ''}`} id="press">
       <div className="sf-container">
         <Chapter label={`(${data.label})`} num={chapter} heading={compact} />
         <div className="sf-press__grid">
@@ -277,9 +279,11 @@ export function PressSalon({
 export function JournalIndex({
   data,
   categories = true,
+  className,
 }: {
   data: HomeContent['journal'];
   categories?: boolean;
+  className?: string;
 }) {
   const lead = data.featured;
   const leadBody = (
@@ -299,7 +303,7 @@ export function JournalIndex({
   );
 
   return (
-    <section className="sf-section sf-journal" id="journal">
+    <section className={`sf-section sf-journal${className ? ` ${className}` : ''}`} id="journal">
       <div className="sf-container">
         <Chapter label="(The Journal)" num={CHAPTER.journal} />
 

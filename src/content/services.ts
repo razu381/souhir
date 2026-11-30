@@ -3,7 +3,8 @@
  *
  * The copy is the client's final website copy
  * (SF_Muse_Website_Copy_Services_Updated.docx, SERVICES PAGE, Oct 2026),
- * verbatim and in its order. Each service's paragraph runs its packages
+ * with the hero and service leads revised in Pastel on 17 November.
+ * Each service's paragraph runs its packages
  * together in one sentence chain ("Signature Story — from £550 per session:
  * a creative brief, …"); here they are split into lead, packages and note,
  * the words unchanged but for the capital that now starts each piece. The plates are baked from the client's delivery (Services/) by
@@ -39,8 +40,8 @@ const HERO_ALT = 'An empty photography studio — a spotlight throws a pool of w
 export const hero = {
   title: ['Shaping Perception ', 'Through Experience'] as Head,
   texts: [
-    'A distinctive brand presence is shaped by what people see, experience and remember.',
-    'SF Muse connects creative direction with commercial thinking for hospitality, wellness, beauty and lifestyle businesses. We consider how your brand should feel, what makes your offer compelling, and how each image, message and digital experience guides people towards an enquiry, booking or purchase.',
+    'A Distinctive Vision. A Connected Brand Presence.',
+    'SF Muse combines four complementary disciplines for luxury and premium brands. From the first idea and visual language to the website, campaign and channels that carry it into the world, we create coherent experiences guided by artistic judgement and commercial purpose. Commission one service, or combine several around a clear brief.',
   ],
   image: {
     ...plate('hero', [1600, 2400, 3200], [3200, 1800], '100vw', HERO_ALT),
@@ -87,7 +88,7 @@ export const services: Service[] = [
     id: 'luxury-visual-storytelling',
     label: 'Service 1',
     title: 'The Art of Brand Presence',
-    text: 'Creative direction and visual production that express your brand’s character.',
+    text: 'Imagery with intention. From campaign concepts to editorial photography, film and social content, we create visual stories that express a brand’s character and invite an emotional response.',
     packages: [
       { name: 'Signature Story', price: 'From £550 per session', text: 'A creative brief, visual direction and 15 edited photographs from a two-hour shoot.' },
       { name: 'Campaign World', price: 'From £1,250 per project', text: 'One campaign concept, 25 photographs and three short reels from a four-hour production session.' },
@@ -96,13 +97,13 @@ export const services: Service[] = [
     note: 'Production, talent and usage requirements are confirmed before booking.',
     includesLabel: 'Includes:',
     includes: ['Brand, product & hospitality photography', 'Campaign concepts & art direction', 'Video & reels', 'Ad creative', 'Photographer coordination', 'Model sourcing', 'Influencer partnerships', 'AI-assisted visual concepts'],
-    image: servicePlate('service-storytelling', 'A photographer at work in a studio between black flags and a softbox.'),
+    image: servicePlate('service-storytelling', 'Hands arranging visual references beside a laptop and an open editorial magazine, in black and white.'),
   },
   {
     id: 'creative-direction',
     label: 'Service 2',
     title: 'Creative Direction & Identity',
-    text: 'Define what your brand stands for and how it should be recognised.',
+    text: 'An identity people can recognise and a story they can believe in. We develop the creative language, positioning and visual consistency that help a brand feel unmistakably itself.',
     packages: [
       { name: 'Brand Essence', price: 'From £750', text: 'Positioning, audience insight, messaging, voice and a visual direction board.' },
       { name: 'Signature Identity', price: 'From £1,850', text: 'Brand Essence plus a logo system, colour and typography guidance, four social templates and a concise brand guide.' },
@@ -117,7 +118,7 @@ export const services: Service[] = [
     id: 'digital-experiences',
     label: 'Service 3',
     title: 'Digital Experiences',
-    text: 'Make your brand easier to discover and easier to choose.',
+    text: 'A brand’s digital presence deserves the same care as its physical one. We shape websites and online journeys that balance elegance and usability, with a clear path from discovery to enquiry or purchase.',
     packages: [
       { name: 'Experience Website', price: 'From £2,250', text: 'A five-page website with copy, design, developer build and a clear enquiry journey.' },
       { name: 'Search & Discovery', price: 'From £650', text: 'An SEO audit, keyword map and agreed on-page improvements for priority pages.' },
@@ -126,13 +127,13 @@ export const services: Service[] = [
     note: 'App development, e-commerce and complex integrations receive a tailored quote.',
     includesLabel: 'Includes:',
     includes: ['Websites & landing pages', 'Enquiry & booking journeys', 'E-commerce', 'SEO & local visibility', 'Website optimisation', 'App discovery & prototypes', 'Scoped app development'],
-    image: servicePlate('service-digital', 'A smartphone showing an editorial website, set in an oyster shell ringed with pearls.'),
+    image: servicePlate('service-digital', 'A sculptural black rabbit beside a laptop and smartphone on a desk, in black and white.'),
   },
   {
     id: 'intelligent-brand-growth',
     label: 'Service 4',
     title: 'Intelligent Brand Growth',
-    text: 'Understand your market and turn a strong offer into a practical plan.',
+    text: 'Beautiful work deserves a purposeful route to its audience. We connect creative assets with marketing strategy, campaign planning and ongoing optimisation, so it is clear how a brand is discovered, experienced and remembered.',
     packages: [
       { name: 'Market Opportunity', price: 'From £850', text: 'Focused market research, customer insight, competitor analysis and opportunity recommendations.' },
       { name: 'Sales & Marketing Blueprint', price: 'From £1,450', text: 'A coordinated strategy with tailored customer journey, channel, lead qualification, follow-up and measurement frameworks, plus a 90-day action plan.' },
@@ -141,29 +142,6 @@ export const services: Service[] = [
     note: 'Ongoing content starts from £450/month and social media management from £850/month; advertising and campaign delivery are scoped separately.',
     includesLabel: 'Includes:',
     includes: ['Market research', 'Sales & marketing strategy', 'Tailored frameworks', 'Business plans & startup support', 'Content creation & optimisation', 'Social media management', 'Email marketing', 'Paid advertising', 'Campaign planning, delivery & reporting'],
-    image: servicePlate('service-growth', 'Pale, delicate mushrooms growing from a circuit board.'),
+    image: servicePlate('service-growth', 'A person leaning over printed typography and brand-planning documents, in black and white.'),
   },
 ];
-
-const methodPlate = (slug: string, alt: string) =>
-  plate(slug, [480, 800, 1200], [1200, 800], '(min-width: 1025px) 28vw, (min-width: 768px) 45vw, 92vw', alt);
-
-export const method = {
-  label: 'The SF Muse Method',
-  head: ['From Vision ', 'To Experience.'] as Head,
-  text: 'Through strategy, storytelling, design, and creative intelligence, we transform ideas into experiences designed to inspire, connect, and endure.',
-  steps: [
-    { num: '01', title: 'Discovery', text: 'Understanding the brand, audience, atmosphere, and creative vision.',
-      image: methodPlate('method-discovery', 'A moodboard on black marble — magazines, sketches, material swatches and a compass.') },
-    { num: '02', title: 'Creative Direction', text: 'Developing storytelling concepts, visual identity, and aesthetic alignment.',
-      image: methodPlate('method-creative-direction', 'Material samples, colour cards and interior references laid out on a dark desk.') },
-    { num: '03', title: 'Production', text: 'Creating cinematic visuals, editorial content, and immersive digital experiences designed to captivate and inspire.',
-      image: methodPlate('method-production', 'A cinema camera and lights on set in a dimly lit hotel lounge.') },
-    { num: '04', title: 'Refinement', text: 'Carefully curating every detail to ensure elegance, consistency, and emotional impact.',
-      image: methodPlate('method-refinement', 'Hands marking up a printed interior photograph beside swatches and a brass lamp.') },
-    { num: '05', title: 'Delivery', text: 'Providing refined visual assets and elevated digital experiences designed to strengthen luxury brand perception.',
-      image: methodPlate('method-delivery', 'A black presentation box of printed photographs, sealed with wax, on black marble.') },
-    { num: '06', title: 'Elevate', text: 'SF Muse continues to evolve and elevate your brand through ongoing creative direction, strategic refinement, innovation, and immersive luxury experiences.',
-      image: methodPlate('method-elevate', 'A creative director writing at a desk strewn with photographs, in a dark study.') },
-  ],
-};

@@ -32,8 +32,8 @@ export const hero = {
     'It is shaped by atmosphere, emotion, perception, and the moments people remember long after an experience ends.',
     'SF Muse began with a belief: the most compelling brands are felt as well as seen. An image can win attention. A coherent identity, an intuitive digital experience and thoughtful marketing give that attention direction and meaning.',
   ],
-  image: plate('presence-hero', [800, 1200, 1600, 2400, 3000], [3000, 1621], '100vw',
-    'Behind the scenes of a fashion shoot, with a camera crew and model in a monochrome studio.'),
+  image: plate('presence-hero', [800, 1200, 1600, 2400, 3000], [3000, 1622], '100vw',
+    'A woman in a flowing black dress on stone steps beside a columned building, in black and white.'),
 };
 
 export const founder = {
@@ -55,8 +55,8 @@ export const founder = {
 };
 
 export const way = {
-  title: 'Our approach — six stages',
-  intro: 'Every project follows a considered process, bringing creative vision and strategic thinking together from discovery to delivery.',
+  title: 'Our Approach',
+  intro: 'Every project follows a considered six-stage process, bringing creative vision and strategic thinking together from discovery to delivery.',
   principles: [
     ['01', 'Discovery', 'Understand the brand, audience, objectives and opportunity.'],
     ['02', 'Creative Direction', 'Define the idea, visual language, message and experience.'],

@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import './sf/site.css';
-import './sf/home.css';   // the homepage, round 2 — scoped to main.sf-homepage
+import './sf/rooms.css'; // shared surface roles, after the page/component rules
+import './sf/home.css';   // homepage and approved About refinements
 import SiteHeader from '@/components/sf/SiteHeader';
 import SiteFooter from '@/components/sf/SiteFooter';
 import SmoothScroll from '@/components/sf/animation/SmoothScroll';
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#1F1A17',
+  themeColor: '#0A0A0A',
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {

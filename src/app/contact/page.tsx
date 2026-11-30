@@ -16,7 +16,7 @@ export default async function ContactPage() {
   const settings = await getSettings();
 
   return (
-    <main id="main">
+    <main id="main" className="sf-inner">
       <PageTitle
         label="(Correspondence)"
         title={['Start With ', 'A Letter.']}
@@ -25,7 +25,7 @@ export default async function ContactPage() {
       />
       <HeaderSentinel />
 
-      <section className="sf-section sf-news sf-news--nocturne">
+      <section className="sf-section sf-room sf-room--ivory sf-news">
         <div className="sf-container">
           <div className="sf-chapter">
             <span className="sf-chapter__label">(Write To Us)</span>

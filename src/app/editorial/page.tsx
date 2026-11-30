@@ -32,7 +32,7 @@ export default async function EditorialPage() {
   const feature = seed.pressFeature;
 
   return (
-    <main id="main">
+    <main id="main" className="sf-inner">
       <PageTitle
         label="(Editorial Recognition)"
         title={['Where Vision ', 'Earns Recognition.']}
@@ -43,12 +43,12 @@ export default async function EditorialPage() {
 
       {/* The wall keeps the three original covers; MALVIE, on the homepage's
           wall since v4, leads below as the Latest Feature instead. */}
-      <PressSalon data={{ ...data.press, covers: seed.editorialCovers }} chapter={1} />
+      <PressSalon data={{ ...data.press, covers: seed.editorialCovers }} chapter={1} className="sf-room sf-room--noir" />
 
       {/* MALVIE Digital (client, 1 Nov 2026): her latest feature, here only —
           the homepage keeps its three covers. The cover and the button open
           the feature on malvie.fr. */}
-      <section className="sf-section sf-press sf-press-feature" id="latest-feature">
+      <section className="sf-section sf-room sf-room--ivory sf-press sf-press-feature" id="latest-feature">
         <div className="sf-container">
           <div className="sf-chapter">
             <span className="sf-chapter__label">({feature.label})</span>
@@ -86,7 +86,7 @@ export default async function EditorialPage() {
       </section>
 
       {features.length > 0 && (
-        <section className="sf-section sf-press">
+        <section className="sf-section sf-room sf-room--ivory sf-press">
           <div className="sf-container">
             <div className="sf-chapter">
               <span className="sf-chapter__label">(The Archive)</span>
