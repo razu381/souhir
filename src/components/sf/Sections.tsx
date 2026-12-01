@@ -39,7 +39,7 @@ export const CHAPTER_TYPES = new Set([
 export function ChapterNumber({ label, n }: { label: string; n: number }) {
   return (
     <div className="sf-chapter">
-      <span className="sf-chapter__label">{label}</span>
+      <h2 className="sf-chapter__label">{label}</h2>
       <span className="sf-chapter__num">{String(n).padStart(2, '0')}</span>
     </div>
   );

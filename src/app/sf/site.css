@@ -221,6 +221,11 @@
 /* A hung plate with a museum-label caption — the system's figure. */
 .sf-plate { margin: 0; }
 .sf-plate img { width: 100%; height: auto; }
+.sf-case-study__hero img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: 50% 32%;
+}
 .sf-plate__caption {
   display: block;
   margin-block-start: .875rem;
@@ -251,6 +256,13 @@
   padding-block-start: .25em;
 }
 .sf-plaque__val { color: var(--ink); }
+.sf-case-study .sf-plaque__val { margin: 0; }
+@media (max-width: 479px) {
+  .sf-case-study .sf-plaque__item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .375rem;
+  }
+}
 
 /* Pillars — the numbered principles. */
 .sf-pillars {
@@ -1065,15 +1077,9 @@ html.sf-cursor select {
 .sf-inner .sf-prose a:hover { color: var(--room-ink); }
 .sf-reading .sf-sections > :last-child { margin-block-start: var(--gap-block); }
 
-/* The case-study register has no thumbnail column. */
-.sf-portfolio .sf-journal { padding-block-start: 0; }
-.sf-portfolio .sf-journal__row { grid-template-columns: 3.5rem minmax(0, 1fr) auto; }
-@media (max-width: 767px) {
-  .sf-portfolio .sf-journal__row {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: "num num" "text read";
-  }
-}
+/* Continue the concept gallery on the same light wall without doubling the gap. */
+.sf-portfolio .sf-pagetitle__title em { display: block; }
+.sf-portfolio .sf-work + .sf-work { padding-block-start: 0; }
 
 /* The latest feature now opens its own light room after the dark press salon. */
 .sf-inner .sf-press-feature { padding-block-start: clamp(4.5rem, 9vw, 8.5rem); }

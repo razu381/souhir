@@ -53,6 +53,7 @@ const PAGES = {
   home:  { src: join(DELIVERY, 'Home page '),  out: join(ROOT, 'public', 'assets', 'home') },
   about: { src: join(DELIVERY, 'About page '), out: join(ROOT, 'public', 'assets', 'about') },
   services: { src: join(DELIVERY, 'Services'), out: join(ROOT, 'public', 'assets', 'services') },
+  portfolio: { src: join(DELIVERY, 'Portfolio '), out: join(ROOT, 'public', 'assets', 'portfolio') },
 };
 
 const QUALITY = 76;
@@ -63,6 +64,24 @@ const NATIVE_MARGIN = 1.15;
  * ratio [w, h] or null (keep the frame), width steps, focus [x, y].
  */
 const PLATES = [
+  // Portfolio: the supplied brand projects, with matching full-frame case-study plates.
+  ...[
+    ['eternal-reflections', 'Brand Identity.jpg', [0.5, 0.4]],
+    ['the-art-of-vision', 'Brand_Strategy.jpg', [0.55, 0.5]],
+    ['velocity-noir', 'Campaign_Content.jpg', [0.5, 0.5]],
+    ['paris-couture-editorial', 'Campaign_Paris.jpg', [0.57, 0.5]],
+    ['lumiere-skin', 'Digital_Experience.jpg', [0.5, 0.5]],
+  ].flatMap(([slug, src, focus]) => [
+    { page: 'portfolio', slug: `${slug}-card`, src, ratio: [2, 3], steps: [800, 1200], focus },
+    { page: 'portfolio', slug, src, ratio: null, steps: [1600, 2400] },
+  ]),
+  // The v4 concept-gallery titles refer to these original v2 photographs.
+  { page: 'portfolio', slug: 'botanical-contrast', src: '../../SF images  new v2/Home page /Featured work/Beauty.png', ratio: [2, 3], steps: [800, 1200] },
+  { page: 'portfolio', slug: 'a-moment-in-residence', src: '../../SF images  new v2/Home page /Featured work/Hospitality.png', ratio: [2, 3], steps: [800, 1200] },
+  { page: 'portfolio', slug: 'strength-expression', src: '../../SF images  new v2/Home page /Featured work/Editorial.JPG', ratio: [2, 3], steps: [800, 1200] },
+  { page: 'portfolio', slug: 'after-hours', src: '../../SF images  new v2/Home page /Featured work/Fashion.png', ratio: [2, 3], steps: [800, 1200] },
+  { page: 'portfolio', slug: 'the-art-of-slowing-down', src: '../../SF images  new v2/Home page /Featured work/Lifestyle.png', ratio: null, steps: [800, 1200], grayscale: true },
+
   // ROUND 2 (Oct 2026) — docs/plans/11-homepage-round-2.md §2.3.
   // The hero, from the delivery's own file, midtones lifted so her figure
   // reads without a dimmer over it.

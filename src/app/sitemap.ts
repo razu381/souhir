@@ -1,12 +1,16 @@
 import type { MetadataRoute } from 'next';
 import { client } from '@/sanity/client';
 import { CASE_STUDY_SLUGS, ARTICLE_SLUGS } from '@/sanity/queries';
+import { projects as suppliedProjects } from '@/content/portfolio';
 
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://darsfsouhir.netlify.app';
-  const routes = ['', '/about', '/services', '/portfolio', '/journal', '/editorial', '/contact'].map(
+  const routes = [
+    '', '/about', '/services', '/portfolio', '/journal', '/editorial', '/contact',
+    ...suppliedProjects.map((project) => `/portfolio/${project.slug}`),
+  ].map(
     (path) => ({ url: `${base}${path}`, lastModified: new Date() }),
   );
 
@@ -24,5 +28,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Sitemap ships with the static routes even if the Content Lake hiccups.
   }
 
-  return [...routes, ...dynamic];
+  return [...new Map([...routes, ...dynamic].map((route) => [route.url, route])).values()];
 }

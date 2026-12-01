@@ -98,9 +98,11 @@ export default function WorkGrid({
 
   return (
     <div ref={rootRef}>
-      <Reveal as="p" className="sf-work__statement">
-        {statement}
-      </Reveal>
+      {statement && (
+        <Reveal as="p" className="sf-work__statement">
+          {statement}
+        </Reveal>
+      )}
 
       {/* No rail at all when the copy names no rooms (v3's studies). */}
       {filters.length > 0 && (
