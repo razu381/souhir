@@ -128,19 +128,14 @@ const PLATES = [
   // Bands — art-directed desktop/mobile pairs.
   { slug: 'journal-banner',        src: 'Journal banner_home page .jpg', ratio: null,     steps: [1600, 2400, 3200] },
   { slug: 'journal-banner-mobile', src: 'Journal banner_home page .jpg', ratio: [3, 1],   steps: [800, 1200], focus: [0.55, 0.5] },
-  // v4 (Nov 2026): her black-and-white banner — she stands at the left, the
-  // right half falls to black for the quote. Hung whole on desktop; handsets
-  // take her at 4:5 above the words.
-  { slug: 'quote',                 src: '../Quote banner .jpeg',         ratio: null,     steps: [1600, 2400, 3200] },
-  { slug: 'quote-mobile',          src: '../Quote banner .jpeg',         ratio: [4, 5],   steps: [800, 1200], focus: [0.17, 0.5] },
+  // Pastel #13: the full-resolution portrait, kept whole beside the quote.
+  { slug: 'quote',                 src: '../Pastel 2026-11-17/1028168.png', ratio: null,   steps: [1600, 2400, 3200] },
+  { slug: 'quote-mobile',          src: '../Pastel 2026-11-17/1028168.png', ratio: [4, 5], steps: [800, 1200], focus: [0.25, 0.5] },
   { slug: 'newsletter',            src: 'Newsletters _ home page .jpg',  ratio: [12, 5],  steps: [1600, 2400], focus: [0.765, 0.5] },
   { slug: 'newsletter-mobile',     src: 'Newsletters _ home page .jpg',  ratio: [4, 3],   steps: [800, 1200], focus: [0.75, 0.5] },
-  // v4 (Nov 2026): her studio photograph — softboxes, the chandelier, late
-  // light through tall windows; the shadowed wall at the left holds the words.
-  // Hung whole on desktop; handsets crop to the great softbox and the lit
-  // wall — the chandelier's sparkle would sit behind the headline.
-  { slug: 'cta',                   src: '../CTA Banner .jpeg',           ratio: null,     steps: [1600, 2400, 3200] },
-  { slug: 'cta-mobile',            src: '../CTA Banner .jpeg',           ratio: [3, 4],   steps: [800, 1200], focus: [0.4, 0.5] },
+  // Pastel #14: her bright studio scene; mobile retains the moving figures.
+  { slug: 'cta',                   src: '../Pastel 2026-11-17/1028170.jpg', ratio: null,   steps: [1600, 2400, 3200] },
+  { slug: 'cta-mobile',            src: '../Pastel 2026-11-17/1028170.jpg', ratio: [3, 4], steps: [800, 1200], focus: [0.7, 0.5] },
 
   // About, November 2026: the client's three new photographs.
   { page: 'about', slug: 'presence-hero', src: '../Pastel 2026-11-17/1027107.png', ratio: null, steps: [800, 1200, 1600, 2400, 3200] },

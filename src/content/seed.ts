@@ -419,10 +419,10 @@ export function journalImage(title: string, fallback: Plate): Plate {
 
 export const interlude = {
   image: {
-    ...plate('quote', [1600, 2400, 3200], [3200, 1280], '100vw',
-      'Souhir Fhima in a tweed jacket on a dark staircase, her hand at her ear, in black and white.'),
+    ...plate('quote', [1600, 2400, 3000], [3000, 2000], '100vw',
+      'Souhir Fhima seated on dark wooden stairs in a tweed jacket, her hand at her ear, in black and white.'),
     mobile: plate('quote-mobile', [800, 1200], [1200, 1500], '100vw',
-      'Souhir Fhima in a tweed jacket on a dark staircase, her hand at her ear, in black and white.'),
+      'Souhir Fhima seated on dark wooden stairs in a tweed jacket, her hand at her ear, in black and white.'),
   } as Plate,
   quote: ['People rarely remember what they saw.', 'They remember how they felt.'] as Head,
   cite: 'Souhir Fhima',
@@ -449,10 +449,10 @@ export const cta = {
   text: 'Whether you are launching an identity, commissioning a campaign, developing a website or seeking a more coherent marketing presence, we would love to hear what you are building.',
   cta: { label: 'Start a Project', href: '/contact' },
   image: {
-    ...plate('cta', [1600, 2400, 3200], [3200, 1790], '100vw',
-      'A photography studio in late light — softboxes on stands, a crystal chandelier and tall factory windows.'),
+    ...plate('cta', [1600, 2400, 3200], [3200, 1600], '100vw',
+      'A bright photography studio with softboxes, sunlight across the wall and people moving through the scene.'),
     mobile: plate('cta-mobile', [800, 1200], [1200, 1600], '100vw',
-      'A photography studio in late light — softboxes on stands, a crystal chandelier and tall factory windows.'),
+      'People moving beside photographic lighting equipment in a sunlit studio.'),
   } as Plate,
 };
 

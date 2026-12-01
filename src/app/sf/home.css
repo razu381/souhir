@@ -699,15 +699,10 @@
 .sf-homepage .sf-hp-journal__more { margin-block-start: clamp(2.75rem, 7vh, 4.5rem); }
 
 
-/* --- THE SIGNATURE QUOTE (photograph, v4) -----------------------------------
-   Her black-and-white banner: she stands at the left, the right half falls
-   to black. The section keeps the photograph's own 2.5 : 1 (40vw), anchored
-   left so she is never cropped, and the quote stands in the black half —
-   an editorial statement in the page's second voice (Didone, the italic
-   beat in champagne, as the hero and the closer carry theirs), not a text
-   band over a picture. A neutral feather on the right edge only, so the
-   black-and-white stays pure. Handsets: her portrait at 4:5, the words on
-   black beneath it — never over her white jacket. */
+/* --- THE SIGNATURE QUOTE (Pastel #13) -------------------------------------
+   Keep her full portrait at the left and the quote on noir at the right.
+   Tablets and phones stack the photograph above the words so her white
+   jacket never sits behind the quote; handsets use a dedicated 4:5 crop. */
 .sf-homepage .sf-hp-quote {
   position: relative;
   isolation: isolate;
@@ -727,7 +722,7 @@
 .sf-homepage .sf-hp-quote__media img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   object-position: 0% 50%;
 }
 .sf-homepage .sf-hp-quote__scrim {
@@ -774,7 +769,7 @@
 }
 .sf-homepage .sf-hp-quote__name { font-style: normal; color: var(--bone); }
 .sf-homepage .sf-hp-quote__role { color: rgb(255 255 255 / .80); }
-@media (max-width: 767px) {
+@media (max-width: 1024px) {
   .sf-homepage .sf-hp-quote { display: block; min-height: 0; }
   .sf-homepage .sf-hp-quote__media { position: relative; inset: auto; z-index: auto; }
   .sf-homepage .sf-hp-quote__media img { height: auto; aspect-ratio: 4 / 5; object-position: 50% 50%; }
@@ -782,6 +777,9 @@
   .sf-homepage .sf-hp-quote__inner { display: block; padding-block: clamp(2.75rem, 9vw, 3.5rem) clamp(3.5rem, 12vw, 4.5rem); }
   /* "People rarely remember" holds one line at 390. */
   .sf-homepage .sf-hp-quote__text { width: auto; margin: 0; font-size: clamp(1.75rem, 7.4vw, 2.25rem); }
+}
+@media (min-width: 768px) and (max-width: 1024px) {
+  .sf-homepage .sf-hp-quote__media img { aspect-ratio: 3 / 2; }
 }
 
 
@@ -888,10 +886,9 @@
 .sf-homepage .sf-hp-news__error { color: var(--bronze-wall); }
 
 
-/* --- THE CLOSING INVITATION (photograph, v4) --------------------------------
-   ClosingCard's image variant on her studio photograph (Nov 2026): the
-   words stand on the shadowed wall at the left, the cover only behind them,
-   so the softboxes, the chandelier and the window light stay clear.
+/* --- THE CLOSING INVITATION (Pastel #14) -----------------------------------
+   Her brighter studio scene needs a darker text field on the left while
+   the moving figures remain visible at the right.
    "Worth Remembering." keeps the italic — the closer is one of the three
    second beats. */
 .sf-homepage .sf-close--image {
@@ -901,20 +898,22 @@
 .sf-homepage .sf-close__scrim {
   background:
     linear-gradient(to right,
-      rgb(20 16 13 / .70) 0%,
-      rgb(20 16 13 / .46) 34%,
-      rgb(20 16 13 / 0) 62%),
+      rgb(10 10 10 / .82) 0%,
+      rgb(10 10 10 / .78) 52%,
+      rgb(10 10 10 / .08) 78%,
+      rgb(10 10 10 / 0) 90%),
     linear-gradient(to top,
-      rgb(20 16 13 / .78) 0%,
-      rgb(20 16 13 / .30) 30%,
-      rgb(20 16 13 / 0) 52%);
+      rgb(10 10 10 / .80) 0%,
+      rgb(10 10 10 / .55) 40%,
+      rgb(10 10 10 / 0) 75%);
 }
 @media (max-width: 767px) {
   .sf-homepage .sf-close__scrim {
     background: linear-gradient(to top,
-      rgb(20 16 13 / .92) 0%,
-      rgb(20 16 13 / .70) 48%,
-      rgb(20 16 13 / 0) 82%);
+      rgb(10 10 10 / .96) 0%,
+      rgb(10 10 10 / .90) 48%,
+      rgb(10 10 10 / .78) 75%,
+      rgb(10 10 10 / .65) 100%);
   }
 }
 .sf-homepage .sf-close__title,
