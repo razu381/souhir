@@ -82,6 +82,16 @@
 }
 .sf-svc-hero__text + .sf-svc-hero__text { margin-block-start: clamp(.75rem, 1.5vh, 1rem); }
 
+@media (min-width: 1025px) {
+  .sf-svc-hero {
+    align-items: start;
+    padding-block-start: clamp(5.5rem, 8vh, 6rem);
+  }
+  .sf-svc-hero__media img { object-position: 40% 0%; }
+  .sf-svc-hero__title { font-size: clamp(2.75rem, 4vw, 4.5rem); }
+  .sf-svc-hero__body { max-width: min(31rem, 36vw); }
+}
+
 /* The words rise on load, as on /about. */
 @keyframes sf-svc-rise {
   from { opacity: 0; transform: translateY(1.25rem); }
