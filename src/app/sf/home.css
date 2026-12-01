@@ -710,7 +710,7 @@
   align-items: center;
   min-height: clamp(30rem, 40vw, 48rem);
   overflow: hidden;
-  background: var(--noir);
+  background: #070707;
   color: var(--bone);
 }
 .sf-homepage .sf-hp-quote__media {
@@ -730,7 +730,7 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: linear-gradient(to left, rgb(10 10 10 / .55) 0%, rgb(10 10 10 / .25) 30%, rgb(10 10 10 / 0) 48%);
+  background: linear-gradient(to left, rgb(7 7 7 / .55) 0%, rgb(7 7 7 / .25) 30%, rgb(7 7 7 / 0) 48%);
 }
 .sf-homepage .sf-hp-quote__inner {
   display: flex;

@@ -11,9 +11,8 @@
 .sf-svc [id] { scroll-margin-top: 3.75rem; }
 
 /* --- The hero ------------------------------------------------------------------
-   The studio under its spotlight, full bleed — the delivery's banner, cropped
-   16:9, its portrait sibling on handsets. The words sit in the dark left
-   third on a scrim poured from the left and the floor. */
+   The supplied studio shoot, full bleed, with a portrait crop on handsets.
+   The scrim keeps the heading and body readable against the bright sweep. */
 .sf-svc-hero {
   position: relative;
   isolation: isolate;
@@ -45,8 +44,8 @@
   background:
     linear-gradient(to right,
       rgb(10 10 10 / .80) 0%,
-      rgb(10 10 10 / .58) 38%,
-      rgb(10 10 10 / .14) 66%,
+      rgb(10 10 10 / .72) 38%,
+      rgb(10 10 10 / .65) 75%,
       rgb(10 10 10 / 0) 100%),
     linear-gradient(to top,
       rgb(10 10 10 / .72) 0%,
@@ -58,7 +57,7 @@
     background: linear-gradient(to top,
       rgb(10 10 10 / .94) 0%,
       rgb(10 10 10 / .80) 42%,
-      rgb(10 10 10 / .25) 72%,
+      rgb(10 10 10 / .70) 72%,
       rgb(10 10 10 / .10) 100%);
   }
 }

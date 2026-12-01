@@ -55,7 +55,8 @@
   background: var(--noir);
 }
 /* Match exposed photo edges to the scrim despite the later shared room styles. */
-.sf-about .sf-room:is(.sf-about-diff, .sf-about-close) { --room-bg: var(--noir); }
+.sf-about .sf-room.sf-about-diff { --room-bg: #000; }
+.sf-about .sf-room.sf-about-close { --room-bg: var(--noir); }
 .sf-about-hero__figure, .sf-about-diff__figure, .sf-about-close__figure {
   position: absolute;
   inset: 0;
@@ -75,6 +76,9 @@
   z-index: -1;
   pointer-events: none;
   background: linear-gradient(90deg, rgb(10 10 10 / .92), rgb(10 10 10 / .72) 40%, transparent 75%);
+}
+.sf-about .sf-about-diff::before {
+  background: linear-gradient(90deg, rgb(0 0 0 / .92), rgb(0 0 0 / .72) 40%, transparent 75%);
 }
 .sf-about .sf-about-hero {
   display: flex;

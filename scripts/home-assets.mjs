@@ -150,11 +150,9 @@ const PLATES = [
     tint: [0x6b, 0x56, 0x38],   // --bronze-wall
     box: { left: 290, top: 320, width: 1010, height: 395 }, steps: [640, 1280] },
 
-  // SERVICES — the studio under its spotlight: the delivery's 3:1 banner
-  // cropped 16:9 for the desktop hero (the dark left third holds the words),
-  // its portrait sibling for handsets.
-  { page: 'services', slug: 'hero',        src: 'Banner_.jpg',     ratio: [16, 9], steps: [1600, 2400, 3200], focus: [0.6, 0.5] },
-  { page: 'services', slug: 'hero-mobile', src: 'Hero page_.jpg',  ratio: [2, 3],  steps: [800, 1200] },
+  // Services: the supplied studio shoot, full-frame and a camera/model mobile crop.
+  { page: 'services', slug: 'hero',        src: '../hero image  services.png', ratio: null,    steps: [1600, 2400, 3200] },
+  { page: 'services', slug: 'hero-mobile', src: '../hero image  services.png', ratio: [2, 3], steps: [800, 1200], focus: [0.66, 0.5] },
   // The four services, hung 4:5.
   { page: 'services', slug: 'service-storytelling',       src: '../Pastel 2026-11-17/1028186.jpg', ratio: [4, 5], steps: [480, 800, 1200] },
   { page: 'services', slug: 'service-creative-direction', src: 'Creative_Direction.jpg',          ratio: [4, 5], steps: [480, 800, 1200], focus: [0.5, 0.6] },

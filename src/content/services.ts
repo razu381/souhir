@@ -35,7 +35,7 @@ function plate(
   };
 }
 
-const HERO_ALT = 'An empty photography studio — a spotlight throws a pool of warm light across the backdrop.';
+const HERO_ALT = 'A behind-the-scenes photography shoot with a camera operator and model under studio lighting, in black and white.';
 
 export const hero = {
   title: ['Shaping Perception ', 'Through Experience'] as Head,
@@ -44,8 +44,8 @@ export const hero = {
     'SF Muse combines four complementary disciplines for luxury and premium brands. From the first idea and visual language to the website, campaign and channels that carry it into the world, we create coherent experiences guided by artistic judgement and commercial purpose. Commission one service, or combine several around a clear brief.',
   ],
   image: {
-    ...plate('hero', [1600, 2400, 3200], [3200, 1800], '100vw', HERO_ALT),
-    mobile: plate('hero-mobile', [800, 1200], [1200, 1800], '100vw', HERO_ALT),
+    ...plate('hero', [1600, 2400, 3000], [3000, 1621], '100vw', HERO_ALT),
+    mobile: plate('hero-mobile', [800, 1081], [1081, 1621], '100vw', HERO_ALT),
   } as Plate,
 };
 
