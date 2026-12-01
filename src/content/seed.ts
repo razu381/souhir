@@ -287,9 +287,8 @@ const cover = (slug: string, alt: string) =>
   plate(slug, [600, 900], [900, 1165], '(min-width: 1025px) 28vw, (min-width: 768px) 30vw, 72vw', alt);
 
 /* The covers, each defined once. The homepage hangs Artego Dec, MALVIE and
-   Quadro (v4, Nov 2026: MALVIE replaces Artego Feb there); /editorial's
-   wall keeps the three original covers and leads with MALVIE as its
-   Latest Feature, so no cover shows twice on a page. */
+   Quadro (v4, Nov 2026: MALVIE replaces Artego Feb there); /editorial
+   shows every publication as a feature spread (editorialFeatures, below). */
 const coverArtegoDec = {
   publication: 'Artego',
   caption: 'Cover Feature — Artego, Dec 2025',
@@ -344,25 +343,82 @@ export const press = {
   sharedCaption: 'Cover Features — Artego · Artego · Quadro',
 };
 
-/** /editorial's cover wall: the three original covers (see above). */
-export const editorialCovers = [coverArtegoDec, coverArtegoFeb, coverQuadroDec];
-
-/** MALVIE Digital as /editorial's Latest Feature: the cover, her
- *  description, the credits and the way to the feature. */
-export const pressFeature = {
-  label: 'Latest Feature',
-  publication: coverMalvie.publication,
-  title: 'Strength & Glamour',
-  desc: coverMalvie.desc,
-  credits: [
-    ['Photography', 'John Miller'],
-    ['Publication', 'MALVIE Digital'],
-    ['Issue', '27 October 2026'],
-  ] as [role: string, name: string][],
-  href: coverMalvie.href as string,
-  read: 'Read the Feature',
-  image: plate('press-malvie', [600, 900], [900, 1173], '(min-width: 1025px) 36vw, 86vw', coverMalvie.image.alt),
+/** /editorial — the client's content master (v4 §05): Editorial Recognition
+ *  & Creative Perspectives. Each publication is shown with its title,
+ *  publication and photographer credits, and a link where one exists. No
+ *  totals ("15+ publications") until she verifies them. MALVIE (client,
+ *  1 Nov 2026) leads as the Latest Feature; v4 names Artego, Quadro and
+ *  Moevir. Photographers are credited only where the publication prints
+ *  them — the Artego and Quadro covers list contributors, not roles. */
+export const editorial = {
+  head: ['Editorial Recognition & ', 'Creative Perspectives.'] as Head,
+  intro:
+    'Selected editorial features and creative collaborations exploring visual identity, fashion, atmosphere and contemporary luxury. These features reflect the studio’s creative perspective; service capabilities and commissioned work appear separately in Selected Work.',
 };
+
+export type EditorialFeature = {
+  label: string;
+  publication: string;
+  title: string;
+  desc: string;
+  credits: [role: string, name: string][];
+  href: string | null;
+  read: string;
+  image: Plate;
+};
+
+const featurePlate = (slug: string, height: number, alt: string) =>
+  plate(slug, [600, 900], [900, height], '(min-width: 1025px) 36vw, 86vw', alt);
+
+const coverFeature = (
+  cover: typeof coverArtegoDec, slug: string, publication: string, title: string, issue: string,
+): EditorialFeature => ({
+  label: 'Cover Feature',
+  publication,
+  title,
+  desc: cover.desc,
+  credits: [['Publication', publication], ['Issue', issue]],
+  href: cover.href,
+  // The links are the magazines' homepages (her answer to Q15), not the features.
+  read: `Visit ${publication}`,
+  image: featurePlate(slug, 1165, cover.image.alt),
+});
+
+export const editorialFeatures: EditorialFeature[] = [
+  {
+    label: 'Latest Feature',
+    publication: coverMalvie.publication,
+    title: 'Strength & Glamour',
+    desc: coverMalvie.desc,
+    credits: [
+      ['Photography', 'John Miller'],
+      ['Publication', 'MALVIE Digital'],
+      ['Issue', '27 October 2026'],
+    ],
+    href: coverMalvie.href,
+    read: 'Read the Feature',
+    image: featurePlate('press-malvie', 1173, coverMalvie.image.alt),
+  },
+  {
+    label: 'Editorial Feature',
+    publication: 'Moevir Magazine',
+    title: 'Glamour and Sport',
+    // Her Editorial Features copy (Oct 2026); credits as printed on the opening page.
+    desc: 'Featured in Moevir Magazine, this editorial celebrates the harmony between power and sophistication. Through dramatic imagery and refined styling, the feature explores a contemporary interpretation of femininity — where confidence, elegance and strength coexist. More than a fashion story, it reflects a visual language built on presence, character and creative expression.',
+    credits: [
+      ['Photography', 'Peechstreetmodels · John Miller · Philip'],
+      ['Publication', 'Moevir Magazine'],
+      ['Issue', 'June 2026'],
+    ],
+    href: null,
+    read: '',
+    image: featurePlate('press-moevir', 1165,
+      'Moevir Magazine, June 2026 — the opening page of “Glamour and Sport”, a portrait in boxing gloves against a dark backdrop.'),
+  },
+  coverFeature(coverArtegoFeb, 'press-artego-feb', 'Artego Magazine', 'Portrait February', 'February 2026 · No. 1249'),
+  coverFeature(coverArtegoDec, 'press-artego-dec', 'Artego Magazine', 'Portrait December', 'December 2025 · No. 1170'),
+  coverFeature(coverQuadroDec, 'press-quadro-dec', 'Quadro Magazine', 'Portrait December', 'December 2025 · No. 1395'),
+];
 
 /** The journal's article images, 4:5, from the Journal delivery — the copy:
  *  "use the same images … for the journal page" (round 2). */

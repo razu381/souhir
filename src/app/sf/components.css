@@ -1777,7 +1777,8 @@
     align-items: center;
   }
 }
-.sf-press-feature__cover a {
+/* The frame sits on the link, or on the bare cover when there is no link. */
+.sf-press-feature__cover > :is(a, img) {
   position: relative;   /* holds the sr-only note */
   display: block;
   box-shadow:

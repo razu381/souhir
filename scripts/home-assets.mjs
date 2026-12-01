@@ -137,6 +137,8 @@ const PLATES = [
   // v4 (Nov 2026): MALVIE Digital, for /editorial only (the homepage keeps
   // three). Her PNG sets the cover on a white margin; the box is the cover.
   { slug: 'press-malvie', src: '../Souhir_Malvie_Photoshop-2.png', box: { left: 66, top: 79, width: 1733, height: 2259 }, steps: [600, 900] },
+  // Content master v4 §05: Moevir, June 2026 — the feature's opening page.
+  { slug: 'press-moevir', src: '../Editorial features /1 Moevir Magazine June Issue 202678.jpg', ratio: null, steps: [600, 900] },
 
   // 07 Journal — the featured editorial and the three additional articles.
   { slug: 'journal-invisible-luxury', src: 'Articles /Invisible_Luxury.jpg',         ratio: [4, 5], steps: [600, 900, 1200], focus: [0.5, 0.6] },
