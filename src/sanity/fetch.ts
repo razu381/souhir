@@ -129,6 +129,7 @@ export type WorkItem = {
   desc: string;
   credits: [role: string, name: string][];
   image: Plate;
+  wide?: boolean;
 };
 
 export type JournalRow = {

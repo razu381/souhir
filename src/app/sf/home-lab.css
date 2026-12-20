@@ -97,7 +97,6 @@
    hairline — the hand-off to the footer is a page turn, not a fade. */
 .sf-home--v1 .sf-close { background: var(--bone); color: var(--ink); border-block-end-color: var(--hairline); }
 .sf-home--v1 .sf-close__rule { border-block-start-color: var(--hairline); color: var(--ink); }
-.sf-home--v1 .sf-close__note { color: var(--graphite); }
 .sf-home--v1 .sf-close__title { color: var(--ink); }
 .sf-home--v1 .sf-close__title em { color: var(--bronze); }
 .sf-home--v1 .sf-close__rail { border-block-start-color: var(--hairline); }

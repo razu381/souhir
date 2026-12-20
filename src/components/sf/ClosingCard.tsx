@@ -54,7 +54,6 @@ export default function ClosingCard({
         {!image && rule && (
           <div className="sf-close__rule">
             <span>(Start a Project)</span>
-            <span className="sf-close__note">Est. MMXXVI — Paris</span>
           </div>
         )}
         <Reveal as="h2" className="sf-close__title">

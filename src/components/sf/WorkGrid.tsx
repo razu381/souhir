@@ -29,10 +29,12 @@ export default function WorkGrid({
   statement,
   filters,
   items,
+  cta,
 }: {
   statement: string;
   filters: { slug: string; label: string }[];
   items: WorkItem[];
+  cta?: string;
 }) {
   const [active, setActive] = useState('all');
   const rootRef = useRef<HTMLDivElement>(null);
@@ -106,7 +108,7 @@ export default function WorkGrid({
 
       {/* No rail at all when the copy names no rooms (v3's studies). */}
       {filters.length > 0 && (
-      <div className="sf-work__rail" data-sf_work="">
+      <div className="sf-work__rail" data-sf_work="" role="group" aria-label="Filter projects">
         {/* The copy names its rooms; a room with nothing hung in it yet
             (Wellness, today) is left off the index until a project is hung
             there — the client asked for it hidden, not shown disabled
@@ -135,7 +137,7 @@ export default function WorkGrid({
       <div className="sf-work__grid">
         {items.map((item) => {
           // A landscape hangs wide, across two columns, at the portraits' height.
-          const wide = item.image.width > item.image.height;
+          const wide = item.wide ?? item.image.width > item.image.height;
           const cls = [
             'sf-work__item',
             wide ? 'sf-work__item--wide' : '',
@@ -167,8 +169,11 @@ export default function WorkGrid({
                 </span>
                 {/* "Beauty — Botanical Contrast", as the copy sets it: the
                     category in caps, the title in Didone. */}
+                {cta && item.categoryLabel && (
+                  <p className="sf-work__meta">{item.categoryLabel}</p>
+                )}
                 <h3 className="sf-work__heading">
-                  {item.categoryLabel && (
+                  {!cta && item.categoryLabel && (
                     <>
                       <span className="sf-work__meta">{item.categoryLabel}</span>
                       <span className="sf-work__sep"> — </span>
@@ -177,6 +182,9 @@ export default function WorkGrid({
                   <span className="sf-work__title">{item.title}</span>
                 </h3>
                 {item.desc && <p className="sf-work__desc">{item.desc}</p>}
+                {cta && item.href && (
+                  <span className="sf-service-block__more">{cta} <span aria-hidden="true">↗</span></span>
+                )}
                 {item.credits.length > 0 && (
                   <dl className="sf-work__credits">
                     {item.credits.map(([role, name]) => (

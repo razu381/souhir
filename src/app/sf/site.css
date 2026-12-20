@@ -221,11 +221,6 @@
 /* A hung plate with a museum-label caption — the system's figure. */
 .sf-plate { margin: 0; }
 .sf-plate img { width: 100%; height: auto; }
-.sf-case-study__hero img {
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  object-position: 50% 32%;
-}
 .sf-plate__caption {
   display: block;
   margin-block-start: .875rem;
@@ -753,7 +748,6 @@
   text-transform: uppercase;
   color: var(--champagne);
 }
-.sf-close__note { color: rgb(255 255 255 / .60); }
 
 .sf-close__title {
   font-family: var(--font-display);
@@ -1078,8 +1072,6 @@ html.sf-cursor select {
 .sf-reading .sf-sections > :last-child { margin-block-start: var(--gap-block); }
 
 /* Continue the concept gallery on the same light wall without doubling the gap. */
-.sf-portfolio .sf-pagetitle__title em { display: block; }
-.sf-portfolio .sf-work + .sf-work { padding-block-start: 0; }
 
 /* The latest feature now opens its own light room after the dark press salon. */
 .sf-inner .sf-press-feature { padding-block-start: clamp(4.5rem, 9vw, 8.5rem); }

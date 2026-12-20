@@ -14,6 +14,8 @@ export default {
   // the final copy (Oct 2026) renamed first, then every other slug as-is.
   redirects() {
     return [
+      // Out of the Portfolio for now (client, Dec 2026), so not a permanent redirect.
+      { source: '/portfolio/lumiere-skin', destination: '/portfolio', permanent: false },
       { source: '/services/art-of-brand-presence', destination: '/services#luxury-visual-storytelling', permanent: true },
       { source: '/services/creative-direction-identity', destination: '/services#creative-direction', permanent: true },
       { source: '/services/:slug', destination: '/services#:slug', permanent: true },

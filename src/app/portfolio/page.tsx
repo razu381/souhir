@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import PageTitle, { HeaderSentinel } from '@/components/sf/PageTitle';
+import CollectionHero from '@/components/sf/CollectionHero';
 import WorkGrid from '@/components/sf/WorkGrid';
 import ClosingCard from '@/components/sf/ClosingCard';
 import * as seed from '@/content/seed';
@@ -10,52 +10,38 @@ export const revalidate = 600;
 export const metadata: Metadata = {
   title: 'Portfolio',
   description:
-    'A curated collection of visual stories and brand experiences shaped through atmosphere, perception, and creative intelligence.',
+    'A curated selection of work exploring the intersection of luxury, culture, storytelling and modern brand experience.',
 };
 
 export default function PortfolioPage() {
   return (
     <main id="main" className="sf-inner sf-portfolio">
-      <PageTitle
-        label="(Selected Work)"
+      <CollectionHero
+        label="Selected Work"
         title={content.heading}
         intro={content.introduction}
-        num="01"
+        image={content.portfolioHero}
+        cta={seed.cta.cta}
       />
-      <HeaderSentinel />
 
-      <section className="sf-section sf-room sf-room--ivory sf-work" id="work">
+      <section className="sf-section sf-room sf-room--noir sf-work sf-folio" id="work">
         <div className="sf-container">
-          <div className="sf-chapter">
-            <h2 className="sf-chapter__label">(Brand Work)</h2>
-            <span className="sf-chapter__num">01</span>
-          </div>
+          <h2 className="sf-sr-only">Projects</h2>
           <WorkGrid
             statement=""
-            filters={[]}
+            filters={content.portfolioFilters}
             items={content.selectedWork}
-          />
-        </div>
-      </section>
-
-      <section className="sf-section sf-room sf-room--ivory sf-work" id="concepts">
-        <div className="sf-container">
-          <div className="sf-chapter">
-            <h2 className="sf-chapter__label">(Editorial &amp; Concept Gallery)</h2>
-            <span className="sf-chapter__num">02</span>
-          </div>
-          <WorkGrid
-            statement={content.conceptIntroduction}
-            filters={[]}
-            items={content.concepts}
+            cta="View Case Study"
           />
         </div>
       </section>
 
       <ClosingCard
+        rule={false}
         head={seed.cta.head}
         text={seed.cta.text}
         cta={seed.cta.cta}
+        image={content.portfolioClosing}
       />
     </main>
   );

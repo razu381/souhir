@@ -64,23 +64,26 @@ const NATIVE_MARGIN = 1.15;
  * ratio [w, h] or null (keep the frame), width steps, focus [x, y].
  */
 const PLATES = [
-  // Portfolio: the supplied brand projects, with matching full-frame case-study plates.
+  // Portfolio (Dec 2026, SF_Muse_Portfolio_Razu.docx): a 4:3 card and the full frame per project.
+  // "v5/" holds the document's own photographs; the rest are larger originals of the same pictures.
   ...[
-    ['eternal-reflections', 'Brand Identity.jpg', [0.5, 0.4]],
+    ['reeva-identity', 'v5/reeva-identity.jpg', [0.5, 0.5]],
+    ['reeva-intelligence-platform', 'v5/reeva-platform.jpg', [0.5, 0.5]],
+    ['paris-couture-editorial', 'Campaign_Paris.jpg', [0.55, 0.5]],
+    ['eternal-reflections', 'v5/eternal-reflections.jpg', [0.5, 0.3]],
     ['the-art-of-vision', 'Brand_Strategy.jpg', [0.55, 0.5]],
-    ['velocity-noir', 'Campaign_Content.jpg', [0.5, 0.5]],
-    ['paris-couture-editorial', 'Campaign_Paris.jpg', [0.57, 0.5]],
-    ['lumiere-skin', 'Digital_Experience.jpg', [0.5, 0.5]],
+    ['velocity-noir', '../Home page /Featured work/Auto&Luxury lifestyle.JPG', [0.5, 0.36]],
+    ['halden-orthodontics', 'v5/halden.jpg', [0.5, 0.5]],
+    ['syxoria', 'v5/syxoria.jpg', [0.5, 0.5]],
   ].flatMap(([slug, src, focus]) => [
-    { page: 'portfolio', slug: `${slug}-card`, src, ratio: [2, 3], steps: [800, 1200], focus },
-    { page: 'portfolio', slug, src, ratio: null, steps: [1600, 2400] },
+    { page: 'portfolio', slug: `${slug}-tile`, src, ratio: [4, 3], steps: [600, 1000], focus },
+    { page: 'portfolio', slug: `${slug}-story`, src, ratio: null, steps: [800, 1600, 2400] },
   ]),
-  // The v4 concept-gallery titles refer to these original v2 photographs.
-  { page: 'portfolio', slug: 'botanical-contrast', src: '../../SF images  new v2/Home page /Featured work/Beauty.png', ratio: [2, 3], steps: [800, 1200] },
-  { page: 'portfolio', slug: 'a-moment-in-residence', src: '../../SF images  new v2/Home page /Featured work/Hospitality.png', ratio: [2, 3], steps: [800, 1200] },
-  { page: 'portfolio', slug: 'strength-expression', src: '../../SF images  new v2/Home page /Featured work/Editorial.JPG', ratio: [2, 3], steps: [800, 1200] },
-  { page: 'portfolio', slug: 'after-hours', src: '../../SF images  new v2/Home page /Featured work/Fashion.png', ratio: [2, 3], steps: [800, 1200] },
-  { page: 'portfolio', slug: 'the-art-of-slowing-down', src: '../../SF images  new v2/Home page /Featured work/Lifestyle.png', ratio: null, steps: [800, 1200], grayscale: true },
+  // The hero is her homepage Fashion photograph in black and white.
+  { page: 'portfolio', slug: 'selected-hero', src: '../Home page /Featured work/Fashion and luxury.jpeg', ratio: [1, 1], steps: [1000, 1600, 2400], focus: [0.5, 0.41], grayscale: true },
+  { page: 'portfolio', slug: 'selected-hero-mobile', src: '../Home page /Featured work/Fashion and luxury.jpeg', ratio: [6, 7], steps: [800, 1200], focus: [0.5, 0.4], grayscale: true },
+  { page: 'portfolio', slug: 'selected-close', src: 'v5/closing-banner.jpg', ratio: null, steps: [1000, 1500] },
+  { page: 'portfolio', slug: 'selected-close-mobile', src: 'v5/closing-banner.jpg', ratio: [6, 5], steps: [600], focus: [0.85, 0.5] },
 
   // ROUND 2 (Oct 2026) — docs/plans/11-homepage-round-2.md §2.3.
   // The hero, from the delivery's own file, midtones lifted so her figure

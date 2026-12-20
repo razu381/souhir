@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import './sf/site.css';
+import './sf/collections.css';
 import './sf/rooms.css'; // shared surface roles, after the page/component rules
 import './sf/home.css';   // homepage and approved About refinements
+import './sf/case-study.css';
 import SiteHeader from '@/components/sf/SiteHeader';
 import SiteFooter from '@/components/sf/SiteFooter';
 import SmoothScroll from '@/components/sf/animation/SmoothScroll';
