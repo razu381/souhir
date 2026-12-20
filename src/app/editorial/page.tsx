@@ -71,7 +71,7 @@ export default async function EditorialPage() {
           <FeatureCover feature={latest} sizes="(min-width: 768px) 432px, 86vw" />
         </div>
         <div className="sf-editorial-latest__body">
-          <p className="sf-chapter__label">{latest.label}</p>
+          <p className="sf-cs-label">{latest.label}</p>
           <p className="sf-press-feature__pub">{latest.publication}</p>
           <Reveal as="h2" className="sf-press-feature__title">{latest.title}</Reveal>
           <p className="sf-press-feature__desc">{latest.desc}</p>
@@ -94,7 +94,7 @@ export default async function EditorialPage() {
             {publications.map((feature) => (
               <article key={feature.image.src}>
                 <FeatureCover feature={feature} sizes="(min-width: 1025px) 22vw, (min-width: 768px) 44vw, 85vw" />
-                <p className="sf-chapter__label">{feature.label}</p>
+                <p className="sf-cs-label">{feature.label}</p>
                 <h3>{feature.publication}{' '}<em>{feature.title}</em></h3>
                 <p className="sf-press-feature__desc">{feature.desc}</p>
                 <FeatureCredits credits={feature.credits.filter(([role]) => role !== 'Publication')} />

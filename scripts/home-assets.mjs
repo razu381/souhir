@@ -54,6 +54,7 @@ const PAGES = {
   about: { src: join(DELIVERY, 'About page '), out: join(ROOT, 'public', 'assets', 'about') },
   services: { src: join(DELIVERY, 'Services'), out: join(ROOT, 'public', 'assets', 'services') },
   portfolio: { src: join(DELIVERY, 'Portfolio '), out: join(ROOT, 'public', 'assets', 'portfolio') },
+  journal: { src: join(DELIVERY, 'Journal '), out: join(ROOT, 'public', 'assets', 'journal') },
 };
 
 const QUALITY = 76;
@@ -105,9 +106,17 @@ const PLATES = [
   // so the homepage preview reads from the Journal delivery.
   { slug: 'journal-card-invisible-luxury',      src: '../Journal /Invisible_Luxury.jpg',      ratio: [4, 5], steps: [600, 900, 1200, 1600], focus: [0.5, 0.42] },
   // v4 (Nov 2026): her checkerboard gallery replaces Luxury_Culture; centred, so the perspective stays symmetric.
-  { slug: 'journal-card-luxury-gallery',        src: '../Why luxury is not about price .png', ratio: [4, 5], steps: [600, 900] },
-  { slug: 'journal-card-visual-desire',         src: '../Journal /Visual_Desire.jpg',         ratio: [4, 5], steps: [600, 900] },
-  { slug: 'journal-card-creative-intelligence', src: '../Journal /Creative_Intelligence.jpg', ratio: [4, 5], steps: [600, 900], focus: [0.5, 0.4] },
+  { slug: 'journal-card-luxury-gallery',        src: '../Why luxury is not about price .png', ratio: [4, 5], steps: [600, 900, 1600] },
+  { slug: 'journal-card-visual-desire',         src: '../Journal /Visual_Desire.jpg',         ratio: [4, 5], steps: [600, 900, 1600] },
+  { slug: 'journal-card-creative-intelligence', src: '../Journal /Creative_Intelligence.jpg', ratio: [4, 5], steps: [600, 900, 1600], focus: [0.5, 0.4] },
+  { slug: 'journal-card-atmosphere',            src: '../Journal /Architecture_of atmosphere.jpg', ratio: [4, 5], steps: [600, 900, 1600] },
+  // The Journal page (Dec 2026): her banners already fade to black at the left.
+  { page: 'journal', slug: 'hero',         src: 'hero photo.jpg',   ratio: [3, 2], steps: [1000, 1600, 2400], focus: [1, 0.5] },
+  { page: 'journal', slug: 'hero-mobile',  src: 'hero photo.jpg',   ratio: [1, 1], steps: [800, 1200], focus: [1, 0.5] },
+  { page: 'journal', slug: 'quote',        src: 'quote banner.jpg', ratio: null,   steps: [1600, 2400, 3200] },
+  { page: 'journal', slug: 'quote-mobile', src: 'quote banner.jpg', ratio: [1, 1], steps: [800, 1200], focus: [0.75, 0.5] },
+  { page: 'journal', slug: 'close',        src: 'newspaper.jpg',    ratio: null,   steps: [1000, 2000, 3000] },
+  { page: 'journal', slug: 'close-mobile', src: 'newspaper.jpg',    ratio: [6, 5], steps: [800, 1200], focus: [1, 0.5] },
 
   // 01 Explore — the studio wall (main) and the shoot in motion (inset).
   // Round 1; the /home-v* labs still hang them.

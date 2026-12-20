@@ -30,6 +30,13 @@ export const ARTICLE = defineQuery(`
   }
 `);
 
+/** Studio essays for the Journal's grid, newest first. */
+export const ARTICLE_CARDS = defineQuery(`
+  *[_type == "journalArticle" && defined(slug.current)] | order(publishedAt desc){
+    title, excerpt, category, "slug": slug.current, heroImage{asset, alt, hotspot}
+  }
+`);
+
 /** The portfolio register — everything the case-study rows render. */
 export const INDEX = defineQuery(`{
   "projects": *[_type == "caseStudy"] | order(publishedAt desc){

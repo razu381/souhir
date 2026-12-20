@@ -146,3 +146,24 @@
   .sf-cs-points { grid-column: 1 / -1; grid-template-columns: repeat(var(--cs-cols), minmax(0, 1fr)); }
   .sf-cs-points + .sf-cs-text { grid-column: 2; margin-block-start: clamp(1.5rem, 3vw, 3rem); }
 }
+
+/* --- Journal essays (components/sf/EssayPage.tsx) ---
+   The same frame, tightened for reading: each heading holds beside its own passage. */
+.sf-essay .sf-cs-section + .sf-cs-section { margin-block-start: clamp(2.5rem, 4vw, 4rem); padding-block-start: clamp(2.5rem, 4vw, 4rem); }
+.sf-essay article .sf-cs-head { font-size: clamp(1.875rem, 2.7vw, 2.75rem); line-height: 1.1; font-variation-settings: "opsz" 24; }
+.sf-essay .sf-cs-text > p { max-width: 42rem; font-size: clamp(1.0625rem, 1.25vw, 1.125rem); line-height: 1.7; }
+.sf-essay .sf-cs-section + .sf-cs-section > :first-child + .sf-cs-text > p:first-child {
+  max-width: 42rem;
+  font-size: clamp(1.0625rem, 1.25vw, 1.125rem);
+  line-height: 1.7;
+  color: var(--room-body);
+}
+.sf-essay .sf-essay__lines { color: var(--room-ink); }
+.sf-essay__lines span { display: block; }
+.sf-essay__meta { max-width: 24rem; margin: 0; }
+/* Her pages fan out further left than the portrait does, so the words need a deeper ground. */
+.sf-essay > .sf-close .sf-close__scrim { background: linear-gradient(to right, rgb(10 10 10 / .92) 32%, rgb(10 10 10 / .6) 44%, transparent 60%); }
+.sf-essay__field { margin: 1.25rem 0 0; }
+@media (min-width: 1025px) {
+  .sf-essay article .sf-cs-section > :first-child { position: sticky; top: 7rem; align-self: start; }
+}

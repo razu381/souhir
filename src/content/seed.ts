@@ -439,7 +439,7 @@ export const journal = {
   featured: {
     title: 'The Invisible Luxury',
     desc: 'What makes an experience unforgettable? An exploration of the intangible elements that turn products, spaces and brands into lasting memories.',
-    href: null as string | null,
+    href: '/journal/the-invisible-luxury' as string | null,
     read: 'Read Article',
     image: plate('journal-card-invisible-luxury', [600, 900, 1200, 1600], [1600, 2000], '(min-width: 1025px) 44vw, 92vw',
       'A woman in a long dark gown at open doors in a sunlit, pale-panelled interior.'),
@@ -449,19 +449,19 @@ export const journal = {
     {
       title: 'Why Luxury Is No Longer About Price',
       desc: 'Experience. Emotion. Meaning. The new language of luxury.',
-      href: null as string | null,
+      href: '/journal/why-luxury-is-no-longer-about-price' as string | null,
       image: thumb('luxury-gallery', 'A classical sculpture gallery — coffered arches, columns and marble statues over a black-and-white checkerboard floor.'),
     },
     {
       title: 'The Psychology of Visual Desire',
       desc: 'How imagery shapes perception, influences behaviour, and creates emotional resonance.',
-      href: null as string | null,
+      href: '/journal/the-psychology-of-visual-desire' as string | null,
       image: thumb('visual-desire', 'A blurred figure in black framed between studio clamps against a pale wall.'),
     },
     {
       title: 'When AI Meets Creativity',
       desc: 'Exploring the intersection of human imagination and intelligent technology.',
-      href: null as string | null,
+      href: '/journal/when-ai-meets-creativity' as string | null,
       image: thumb('creative-intelligence', 'A woman in profile wearing fractured, glass-like digital glasses and a sequinned top.'),
     },
   ],

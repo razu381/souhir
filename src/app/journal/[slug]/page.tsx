@@ -2,8 +2,10 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { PortableText, type PortableTextComponents } from 'next-sanity';
+import EssayPage from '@/components/sf/EssayPage';
 import PageTitle, { HeaderSentinel } from '@/components/sf/PageTitle';
 import Reveal from '@/components/sf/Reveal';
+import { essays } from '@/content/journal';
 import { client, urlFor } from '@/sanity/client';
 import { ARTICLE, ARTICLE_SLUGS } from '@/sanity/queries';
 
@@ -16,11 +18,13 @@ export async function generateStaticParams() {
     .withConfig({ useCdn: false })
     .fetch<{ slug: string }[]>(ARTICLE_SLUGS)
     .catch(() => []);
-  return rows.map((r) => ({ slug: r.slug }));
+  return [...new Set([...essays, ...rows].map((r) => r.slug))].map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
+  const essay = essays.find((e) => e.slug === slug);
+  if (essay) return { title: essay.title, description: essay.subtitle };
   const article = await client
     .fetch<{ title: string; excerpt?: string } | null>(ARTICLE, { slug })
     .catch(() => null);
@@ -54,6 +58,8 @@ const components: PortableTextComponents = {
 
 export default async function ArticlePage({ params }: Props) {
   const { slug } = await params;
+  const essay = essays.find((e) => e.slug === slug);
+  if (essay) return <EssayPage essay={essay} />;
   // An unreachable or unconfigured Sanity is a missing article, not a crash:
   // without the catch every slug answered 500 on the live site (round 2).
   const article = await client
